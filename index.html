@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Last Gate</title>
+<meta name="claude:search" content="An interactive world guide for the grimdark hunter story Beyond the Last Gate. Visitors hold a runed stone gate to break its seal, then explore the rank ladder, an awakening scan, a monster bestiary, cults, a world map of portal frames, key characters, prices and how to play. Dark ash and crimson styling, like a modern-fantasy dungeon wiki or a game codex.">
+<meta name="description" content="World guide for Beyond the Last Gate: dungeons, hunters, ranks, gates and otherworlds.">
+<style>
+@font-face{font-family:Cinzel;font-weight:700;font-display:swap;src:url(cinzel-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Cinzel;font-weight:900;font-display:swap;src:url(cinzel-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:Spectral;font-weight:400;font-display:swap;src:url(spectral-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Spectral;font-weight:400;font-style:italic;font-display:swap;src:url(spectral-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:Spectral;font-weight:600;font-display:swap;src:url(spectral-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:600;font-display:swap;src:url(jetbrains-mono-latin-600-normal.woff2) format("woff2")}
+</style>
+<script>try{if(sessionStorage.getItem('blg-open'))document.documentElement.classList.add('opened')}catch(e){}</script>
+<style>
+:root{color-scheme:dark;--bg:#0b0a0d;--panel:#141217;--panel2:#1b181f;--line:#2d2932;--ink:#ddd7cf;--mute:#9e978f;--silver:#efebe5;--blood:#c4142e;--ember:#ff3a52;--rift:#8a5cc4;--teal:#4fa3a8;--gold:#e3bf6a;--serif:"Spectral",Georgia,serif;--cap:"Cinzel","Trajan Pro",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--serif);overflow-x:clip}
+html:not(.opened):not(:has(#open:target)) body{overflow:hidden}
+h1,h2,h3{font-family:var(--cap);color:var(--silver);line-height:1.08;margin:0 0 .4em;font-weight:700}
+h2{font-size:clamp(30px,4.6vw,48px)}h3{font-size:clamp(19px,2.2vw,23px)}
+p{margin:0 0 1em}a{color:var(--ember)}img{max-width:100%;height:auto;display:block}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:clamp(17px,1.9vw,20px);color:var(--mute);max-width:62ch}
+.sys{font-family:var(--mono);font-size:14px;color:var(--ember)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid var(--blood);background:var(--blood);color:#fff;font:600 15px var(--mono);text-decoration:none;cursor:pointer;border-radius:2px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{background:var(--ember);border-color:var(--ember)}.btn.ghost:hover{background:var(--panel2);border-color:var(--mute)}
+:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<span id="open"></span>
+
+<!-- ===================== THE GATE ===================== -->
+<style>
+#gate{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 45%,#1a1220 0%,#0b0a0d 60%,#050406 100%);display:grid;place-items:center;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html.opened #gate,#open:target~#gate{display:none}
+#gate canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#gate .inner{position:relative;display:grid;justify-items:center;gap:14px;padding:16px;text-align:center}
+#gate .ttl{font:700 clamp(24px,4vw,36px) var(--cap);color:var(--silver);margin:0}
+#gate .ttl small{display:block;font:400 14px var(--serif);color:var(--mute);margin-top:4px;font-style:italic}
+#ring{width:min(82vw,62vh,560px);aspect-ratio:1;touch-action:none;cursor:pointer;transition:transform 1.2s cubic-bezier(.7,0,.3,1),opacity 1.2s;border-radius:50%;background:none;border:0;padding:0;color:inherit}
+#ring:focus-visible{outline:1px dashed rgba(255,58,82,.6);outline-offset:8px}
+#ring svg{width:100%;height:100%;display:block;overflow:visible}
+#gate .hint{min-height:48px}
+#gate .hint b{display:block;font:600 15px var(--mono);color:var(--ink)}
+.rn path{fill:none;stroke:#57505e;stroke-width:1.7;stroke-linecap:square;stroke-linejoin:miter;transition:stroke .25s}
+.rn .glow{stroke:var(--ember);stroke-width:5;opacity:0;transition:opacity .25s}
+.rn.lit path{stroke:#ff6b7d}.rn.lit .glow{opacity:.32}
+#inner-runes{transform-origin:200px 200px;animation:spin 90s linear infinite}
+#inner-runes .rn path{stroke:#3e3845}
+.swirl{transform-origin:200px 200px}
+.s1{animation:spin 26s linear infinite}.s2{animation:spin 38s linear infinite reverse}.s3{animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#cracks path{fill:none;stroke:var(--ember);stroke-width:1.4;stroke-linecap:round}
+#gate .tools{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;display:flex;gap:8px}
+#gate .tools button,#gate .skip{font:13px var(--mono);color:var(--mute);background:rgba(20,18,23,.7);border:1px solid var(--line);min-height:44px;padding:0 14px;cursor:pointer;border-radius:2px;text-decoration:none;display:inline-flex;align-items:center}
+#gate .skip{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}
+#flash{position:absolute;inset:0;background:radial-gradient(circle,#fff 0%,#ff9aa6 25%,#c4142e 55%,transparent 75%);opacity:0;pointer-events:none;transition:opacity .5s}
+#gate.opening #ring{transform:scale(7);opacity:0}
+#gate.opening #flash{opacity:1}
+#gate.opening .ttl,#gate.opening .hint,#gate.opening .tools,#gate.opening .skip{opacity:0;transition:opacity .4s}
+#gate.fade{opacity:0;transition:opacity .9s}
+</style>
+<div id="gate" role="dialog" aria-label="Sealed gate">
+  <canvas id="ash1"></canvas>
+  <div class="tools"><button id="snd" type="button" aria-pressed="true">Sound on</button></div>
+  <div class="inner">
+    <p class="ttl">Beyond the Last Gate<small>A gate stands sealed before you.</small></p>
+    <button id="ring" type="button" aria-label="Hold to break the seal">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <radialGradient id="pg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3a1240"/><stop offset=".55" stop-color="#14081a"/><stop offset="1" stop-color="#050307"/></radialGradient>
+          <radialGradient id="sv" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8a5cc4" stop-opacity=".75"/><stop offset="1" stop-color="#8a5cc4" stop-opacity="0"/></radialGradient>
+          <radialGradient id="sc" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d0203a" stop-opacity=".7"/><stop offset="1" stop-color="#d0203a" stop-opacity="0"/></radialGradient>
+          <radialGradient id="st" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3f8f96" stop-opacity=".5"/><stop offset="1" stop-color="#3f8f96" stop-opacity="0"/></radialGradient>
+          <radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#ff9aa6"/><stop offset=".6" stop-color="#c4142e" stop-opacity=".6"/><stop offset="1" stop-color="#c4142e" stop-opacity="0"/></radialGradient>
+          <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3540"/><stop offset=".5" stop-color="#1e1b22"/><stop offset="1" stop-color="#2c2832"/></linearGradient>
+          <clipPath id="pc"><circle cx="200" cy="200" r="163"/></clipPath>
+        </defs>
+        <circle cx="200" cy="200" r="163" fill="url(#pg)"/>
+        <g clip-path="url(#pc)">
+          <g class="swirl s1"><ellipse cx="160" cy="180" rx="120" ry="60" fill="url(#sv)"/><ellipse cx="250" cy="240" rx="90" ry="40" fill="url(#st)"/></g>
+          <g class="swirl s2"><ellipse cx="230" cy="150" rx="110" ry="45" fill="url(#sc)"/><ellipse cx="150" cy="250" rx="80" ry="50" fill="url(#sv)"/></g>
+          <g class="swirl s3"><ellipse cx="200" cy="200" rx="150" ry="22" fill="url(#st)"/></g>
+          <g id="cracks"></g>
+          <circle id="corec" cx="200" cy="200" r="0" fill="url(#core)"/>
+        </g>
+        <circle cx="200" cy="200" r="180" fill="none" stroke="url(#stone)" stroke-width="32"/>
+        <circle cx="200" cy="200" r="196" fill="none" stroke="#4a4450" stroke-width="2"/>
+        <circle cx="200" cy="200" r="164" fill="none" stroke="#4a4450" stroke-width="2"/>
+        <circle cx="200" cy="200" r="150" fill="none" stroke="#231f28" stroke-width="18" opacity=".85"/>
+        <g id="notches" stroke="#0e0c11" stroke-width="2"></g>
+        <g id="outer-runes"></g>
+        <g id="inner-runes"></g>
+        <g fill="#2c2832" stroke="#5c5563" stroke-width="1.5">
+          <path d="M200 0 L214 22 L200 34 L186 22Z"/><path d="M200 400 L212 380 L200 368 L188 380Z"/>
+          <path d="M0 200 L22 188 L34 200 L22 212Z"/><path d="M400 200 L378 188 L366 200 L378 212Z"/>
+        </g>
+        <path d="M200 6 V30 M200 370 V394 M6 200 H30 M370 200 H394" stroke="#c4142e" stroke-width="1.5"/>
+      </svg>
+    </button>
+    <div class="hint"><b id="gstate">[SYSTEM: Gate sealed · Rank unknown]</b><span id="ghelp">Press and hold the gate to break the seal</span></div>
+  </div>
+  <a class="skip" href="#open" id="skipg">Skip the ritual</a>
+  <div id="flash"></div>
+</div>
+
+<!-- ===================== NAV ===================== -->
+<style>
+nav.top{position:sticky;top:0;z-index:40;background:rgba(11,10,13,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+nav.top .row{display:flex;align-items:center;gap:6px;max-width:1240px;margin:0 auto;padding:0 max(2vw,12px)}
+nav.top .mark{font:900 18px var(--cap);color:var(--silver);text-decoration:none;padding:0 10px 0 4px;white-space:nowrap}
+nav.top .mark span{color:var(--ember)}
+nav.top .scroll{display:flex;overflow-x:auto;scrollbar-width:none}
+nav.top .scroll::-webkit-scrollbar{display:none}
+nav.top .scroll a{flex:none;color:var(--mute);text-decoration:none;font:500 14px var(--mono);padding:0 11px;min-height:52px;display:flex;align-items:center;border-bottom:2px solid transparent}
+nav.top .scroll a:hover,nav.top .scroll a.on{color:var(--silver);border-color:var(--blood)}
+</style>
+<nav class="top" aria-label="Sections">
+  <div class="row">
+    <a class="mark" href="#top">B<span>·</span>L<span>·</span>G</a>
+    <div class="scroll" id="navlinks">
+      <a href="#world">World</a><a href="#ranks">Ranks</a><a href="#awaken">Awaken</a><a href="#starts">Starts</a><a href="#arcs">Arcs</a><a href="#bestiary">Bestiary</a><a href="#cults">Cults</a><a href="#frames">Frames</a><a href="#people">People</a><a href="#market">Market</a><a href="#endings">Endings</a><a href="#play">How to play</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+<!-- ===================== HERO ===================== -->
+<style>
+.hero{position:relative;overflow:hidden;min-height:min(92vh,900px);display:grid;align-items:center}
+.hero .bg{position:absolute;inset:-40px;background:url(cover.webp) center 30%/cover;filter:blur(26px) brightness(.32) saturate(1.2)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,13,.1),rgba(11,10,13,.2) 60%,var(--bg))}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center;width:100%}
+.hero h1{font-size:clamp(40px,6.6vw,76px);font-weight:900;margin-bottom:.25em}
+.hero .tag{font:italic 400 clamp(19px,2.2vw,24px)/1.45 var(--serif);color:var(--ink);max-width:30ch;margin-bottom:22px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 32px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);max-width:640px}
+.facts div{background:rgba(20,18,23,.88);padding:12px 14px}
+.facts b{display:block;font:700 clamp(20px,2.6vw,28px) var(--cap);color:var(--silver)}
+.facts span{font-size:14px;color:var(--mute);line-height:1.3;display:block}
+.poster{justify-self:center;width:min(100%,420px);aspect-ratio:2/3;background:url(cover.webp) center/cover;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 1px #3a3440,0 0 60px rgba(196,20,46,.18);animation:bob 9s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.poster{width:min(72vw,340px);order:-1}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="hero band" aria-label="Beyond the Last Gate">
+  <div class="bg"></div>
+  <canvas id="ash2"></canvas>
+  <div class="wrap">
+    <div>
+      <p class="sys">[SYSTEM: Status window opened]</p>
+      <h1>Beyond the Last Gate</h1>
+      <p class="tag">Everyone is born a G Rank Dormant. Rank decides everything after that.</p>
+      <p class="lede">A grounded, lethal hunter story on near-future Earth, years after the Gates opened. You start low in a real city. Climb, or die trying.</p>
+      <div class="cta"><a class="btn" data-play href="#play">Play on OOC</a><a class="btn ghost" href="#world">Read the guide</a></div>
+      <div class="facts">
+        <div><b>~85%</b><span>never awaken a skill</span></div>
+        <div><b>~380</b><span>A-rank skills on Earth</span></div>
+        <div><b>42</b><span>S-rank skills on Earth</span></div>
+        <div><b>1</b><span>life. Death is permanent.</span></div>
+      </div>
+    </div>
+    <div class="poster" role="img" aria-label="Cover art: a lone hunter in a flooded, ruined city under a torn sky"></div>
+  </div>
+</section>
+
+<!-- ===================== WORLD ===================== -->
+<style>
+.world .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
+.world figure{margin:0;position:relative}
+.world figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line)}
+.world figcaption{font:13px var(--mono);color:var(--mute);margin-top:8px}
+.tenets{display:grid;gap:0;border-top:1px solid var(--line)}
+.tenets div{padding:18px 0;border-bottom:1px solid var(--line)}
+.tenets h3{margin-bottom:.3em}.tenets p{margin:0;color:var(--ink)}
+.world .gates{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:32px}
+.world .gates div{background:var(--panel);border:1px solid var(--line);padding:12px 8px;text-align:center}
+.world .gates b{font:700 22px var(--cap);color:var(--silver);display:block}
+.world .gates span{font:13px var(--mono);color:var(--mute)}
+@media(max-width:820px){.world .grid{grid-template-columns:1fr}.world figure img{aspect-ratio:16/10}.world .gates{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<section class="band world" id="world">
+  <div class="wrap">
+    <h2>The world after the Gates</h2>
+    <p class="lede">Rings of light opened across the planet and mana rewired humanity. Apex Guilds, megacorps, the Accord and underworld brokers now fight a quiet cold war over gates, cores and people. The world does not wait for you: Breaks, raids, cults and politics move on their own clock.</p>
+    <div class="grid">
+      <div class="tenets">
+        <div><h3>The Gates</h3><p>Fixed sites ranked F to SS. Kill the Boss and it respawns a day later, resetting the clock. Leave it too long and the gate Breaks: monsters pour into the city, Boss last.</p></div>
+        <div><h3>The rifts</h3><p>Temporary, unmapped, harder and richer than gates. They vanish after one clear, or rupture into the street when their 6 to 72 hour timer runs out.</p></div>
+        <div><h3>The System</h3><p>Every human has a private System: a Status window, an 8-slot Spatial Inventory and touch-range System Trade. Nobody can see another person's Status.</p></div>
+        <div><h3>The Divide</h3><p>Awakened over Dormant, high skill over low, guild over freelance, registered over not, old money over new. Quiet and systemic: fine print, lower offers, being talked over.</p></div>
+        <div><h3>The law</h3><p>The Accord in Geneva and each nation's Bureau. Register within 7 days of awakening. Using a skill in public outside a gate or a real emergency is a felony, and street sensors notice. Dormants can only join gate claims as porters.</p></div>
+      </div>
+      <figure><img src="gate_night.webp" alt="Hunters gearing up beside a glowing gate at night" loading="lazy" width="480" height="720"><figcaption>A district gate the night before a raid.</figcaption></figure>
+    </div>
+    <h3 style="margin-top:40px">Days until a gate Breaks, by rank</h3>
+    <div class="gates" id="breaks"></div>
+  </div>
+</section>
+
+<!-- ===================== RANKS ===================== -->
+<style>
+.ranks{background:var(--panel)}
+.ladder{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin:28px 0 0}
+.ladder button{min-height:64px;background:var(--bg);border:1px solid var(--line);color:var(--mute);font:900 clamp(18px,2.6vw,28px) var(--cap);cursor:pointer;position:relative;border-radius:2px;padding:0}
+.ladder button small{display:block;font:400 11px var(--mono);color:var(--mute);margin-top:2px}
+.ladder button[aria-selected=true]{color:#fff;border-color:var(--blood);background:linear-gradient(180deg,#3a0d16,#1a080c)}
+.ladder button:hover{color:var(--silver)}
+.rpanel{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:12px}
+.rpanel>div{background:var(--bg);padding:clamp(18px,3vw,32px)}
+.rpanel .big{font:900 clamp(64px,10vw,120px)/1 var(--cap);color:var(--silver)}
+.rpanel .lv{font:600 16px var(--mono);color:var(--ember);margin:6px 0 14px}
+.rpanel dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0}
+.rpanel dt{font:13px var(--mono);color:var(--mute);padding-top:3px}.rpanel dd{margin:0}
+.ceil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.ceil div{border:1px solid var(--line);padding:16px;background:var(--bg)}
+.ceil b{font:700 18px var(--cap);color:var(--silver);display:block;margin-bottom:4px}
+.ceil p{margin:0;color:var(--mute);font-size:16px}
+.ovl{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.ovl div{border:1px solid var(--line);border-left:2px solid var(--blood);padding:16px;background:var(--bg)}
+.ovl b{font:700 18px var(--cap);color:var(--silver);display:block;margin-bottom:4px}
+.ovl p{margin:0;font-size:16px}
+@media(max-width:820px){.rpanel{grid-template-columns:1fr}.ceil,.ovl{grid-template-columns:1fr}.ladder button small{display:none}}
+</style>
+<section class="band ranks" id="ranks">
+  <div class="wrap">
+    <h2>The rank ladder</h2>
+    <p class="lede">You have two ranks. Your level is your body's rank, or Physical Rank, ten levels per rank, and it grows. Your skill's rank is fixed the day you awaken. A skill or stone only hits at the lower of the two. Pick a rank.</p>
+    <div class="ladder" role="tablist" id="ladder"></div>
+    <div class="rpanel" id="rpanel" role="tabpanel" aria-live="polite">
+      <div><div class="big" id="r-big">G</div><div class="lv" id="r-lv">Lv 1 to 10</div><p id="r-say"></p></div>
+      <div><dl><dt>Core value</dt><dd id="r-core"></dd><dt>Gate Break</dt><dd id="r-break"></dd><dt>Monsters of this rank</dt><dd id="r-mon"></dd><dt>Per gate</dt><dd id="r-count"></dd><dt>Guns</dt><dd id="r-gun"></dd></dl></div>
+    </div>
+    <div class="ceil">
+      <div><b>Dormant</b><p>No innate skill, like about 85% of people. Uses Skill Stones. Body ceiling: D (Lv 40). May still awaken under real life-or-death stress, never on demand.</p></div>
+      <div><b>F to D skill</b><p>Almost every awakening lands here, and the skill's rank never changes. Body ceiling: C (Lv 50).</p></div>
+      <div><b>C to S skill</b><p>Rare and hunted by every guild. Body ceiling: one rank above the skill. Lv 90 is the hard cap.</p></div>
+    </div>
+    <div class="ovl">
+      <div><b>Overload</b><p>When your body outranks your skill, you can burn all your own mana in one strike, once per full rest (6+ hours of sleep). It hits at the bottom of your body's rank, capped at one rank above your skill. After it, your skill is gone until you sleep; stones still work. One rank above your skill, you are barely standing. Two or more, you can keep fighting with your body.</p></div>
+      <div><b>Who sees what</b><p>Field gauges read your body rank only. Your skill rank shows only on a Bureau registration rig, and only if you cooperate. Hold back in the rig and it reads lower.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AWAKEN ===================== -->
+<style>
+.awaken .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.rig{position:relative;aspect-ratio:2/3;max-height:640px;width:100%;overflow:hidden;border:1px solid var(--line);background:#000}
+.rig img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .4s}
+.rig .scan{position:absolute;left:0;right:0;height:3px;background:var(--ember);box-shadow:0 0 18px 4px rgba(255,58,82,.6);top:-10px;opacity:0}
+.rig.busy .scan{opacity:1;animation:sweep 1.4s ease-in-out 2}
+@keyframes sweep{0%{top:4%}50%{top:94%}100%{top:4%}}
+.window{background:linear-gradient(180deg,#101a22,#0b1117);border:1px solid #2c4552;box-shadow:0 0 0 1px #0b0a0d,0 0 40px rgba(79,163,168,.12);padding:20px;font:15px/1.6 var(--mono);color:#cfe3e6;min-height:250px}
+.window .t{color:#7fd0d6;border-bottom:1px solid #2c4552;padding-bottom:8px;margin-bottom:12px;font-weight:600}
+.window .res{font-size:17px;font-weight:600;color:#fff;margin:6px 0 10px}
+.window .res.dorm{color:#b9b3ab}.window .res.hi{color:var(--gold)}.window .res.mid{color:#ff8595}
+.window ul{list-style:none;padding:0;margin:0}.window li{padding:2px 0}
+.window .note{color:#8aa6ab;margin-top:12px;font-size:14px}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.tally div{border:1px solid var(--line);padding:10px;background:var(--panel)}
+.tally b{font:700 24px var(--cap);color:var(--silver);display:block}.tally span{font:13px var(--mono);color:var(--mute)}
+.stress{margin:0 0 16px}.stress .lbl{display:flex;justify-content:space-between;gap:12px;font:13px var(--mono);color:var(--mute);margin-bottom:6px}
+.stress .lbl span+span{color:var(--ember)}
+.meter{height:10px;background:var(--panel);border:1px solid var(--line)}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4a0c18,var(--ember));transition:width .6s}
+.stress p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+@media(max-width:820px){.awaken .grid{grid-template-columns:1fr}.rig{aspect-ratio:4/3}}
+</style>
+<section class="band awaken" id="awaken">
+  <div class="wrap grid">
+    <div class="rig" id="rig"><img id="rigimg" src="system_default.webp" alt="A glowing System window floating in front of a person" loading="lazy" width="480" height="720"><div class="scan"></div></div>
+    <div>
+      <h2>Step onto the rig</h2>
+      <p class="lede">A Bureau registration rig reads what your System hides. Most people walk away with nothing. Try your luck.</p>
+      <div class="window" id="win" aria-live="polite">
+        <div class="t">BUREAU REGISTRATION RIG · READY</div>
+        <div class="res dorm">Awaiting subject.</div>
+        <ul><li>Stand still. Do not hold back.</li><li>Results are logged with the Accord.</li></ul>
+      </div>
+      <div class="tally"><div><b id="t-scan">0</b><span>scans</span></div><div><b id="t-dorm">0</b><span>Dormant</span></div><div><b id="t-best">None</b><span>best skill</span></div></div>
+      <div class="stress"><div class="lbl"><span>Stress</span><span id="odds">Awakening chance 15%</span></div><div class="meter"><i id="stressbar"></i></div><p>Stress is what awakens people. Every Dormant result raises it. An awakening resets it.</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="scanbtn" type="button">Run the scan</button><button class="btn ghost" id="scanreset" type="button">Reset log</button></div>
+      <p class="sys" style="margin-top:14px;color:var(--mute)">Just for fun. In the story, your skill comes from your Avatar or the Intro.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STARTS ===================== -->
+<style>
+.starts{background:var(--panel)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 16px}
+.tabs button{min-height:48px;padding:0 18px;background:var(--bg);border:1px solid var(--line);color:var(--mute);font:700 17px var(--cap);cursor:pointer;border-radius:2px}
+.tabs button[aria-selected=true]{color:#fff;border-color:var(--blood);background:#2a0b12}
+.start{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.start>*{background:var(--bg)}
+.start img{width:100%;height:100%;object-fit:cover;aspect-ratio:2/3;max-height:620px}
+.start .txt{padding:clamp(20px,4vw,44px);display:flex;flex-direction:column;justify-content:center}
+.start blockquote{margin:0 0 22px;padding-left:16px;border-left:2px solid var(--blood);font-style:italic;font-size:clamp(18px,2vw,21px);color:var(--silver)}
+.start .who{font:600 14px var(--mono);color:var(--ember);margin-bottom:10px}
+@media(max-width:760px){.start{grid-template-columns:1fr}.start img{aspect-ratio:16/10}}
+</style>
+<section class="band starts" id="starts">
+  <div class="wrap">
+    <h2>Three ways in</h2>
+    <p class="lede">Every run begins with one of three Intros. Each sets who you are on Day 1.</p>
+    <div class="tabs" role="tablist" id="starttabs"></div>
+    <div class="start" id="startpanel" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ===================== ARCS ===================== -->
+<style>
+.arcgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.arc{position:relative;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:3/4;display:flex;align-items:flex-end}
+.arc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;transition:transform .6s,opacity .4s}
+.arc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(6,5,8,.96) 85%)}
+.arc div{position:relative;z-index:1;padding:16px}
+.arc h3{margin:0 0 6px}.arc p{margin:0;font-size:15px;line-height:1.45;color:var(--ink)}
+.arc:hover img{transform:scale(1.05);opacity:.9}
+@media(max-width:1000px){.arcgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.arcgrid{grid-template-columns:1fr}.arc{aspect-ratio:4/3}}
+</style>
+<section class="band" id="arcs">
+  <div class="wrap">
+    <h2>What will find you</h2>
+    <p class="lede">The story moves between Arcs, and each one has its own rules. You only enter one when it actually happens.</p>
+    <div class="arcgrid" id="arcgrid"></div>
+  </div>
+</section>
+
+<!-- ===================== BESTIARY ===================== -->
+<style>
+.bestiary{background:var(--panel)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.chips button{min-height:44px;min-width:48px;padding:0 14px;background:var(--bg);border:1px solid var(--line);color:var(--mute);font:700 16px var(--cap);cursor:pointer;border-radius:2px}
+.chips button[aria-pressed=true]{color:#fff;border-color:var(--blood);background:#2a0b12}
+.beasts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.beast{background:var(--bg);border:1px solid var(--line);padding:0;text-align:left;cursor:pointer;color:inherit;font:inherit;display:flex;flex-direction:column;border-radius:2px;overflow:hidden}
+.beast img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .5s}
+.beast:hover img{transform:scale(1.04)}
+.beast .cap{padding:10px 12px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.beast b{font:700 17px var(--cap);color:var(--silver)}
+.rk{font:600 13px var(--mono);color:var(--ember);white-space:nowrap}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.rules p{margin:0;padding:14px 16px;border-left:2px solid var(--blood);background:var(--bg);font-size:16px}
+dialog{background:var(--bg);color:var(--ink);border:1px solid #3a3440;padding:0;max-width:min(920px,94vw);width:100%;max-height:92vh}
+dialog::backdrop{background:rgba(5,4,6,.82)}
+.dlg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.dlg .pics{display:grid;gap:2px;background:#000;align-content:start}
+.dlg .pics img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.dlg .pics.two{grid-template-columns:1fr 1fr}.dlg .pics.three{grid-template-columns:1fr 1fr 1fr}
+.dlg .body{padding:24px}
+.dlg .x{position:absolute;top:8px;right:8px;min-width:44px;min-height:44px;background:rgba(11,10,13,.85);border:1px solid var(--line);color:var(--ink);font:20px var(--mono);cursor:pointer}
+@media(max-width:1000px){.beasts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.beasts{grid-template-columns:repeat(2,minmax(0,1fr))}.rules{grid-template-columns:1fr}.dlg{grid-template-columns:1fr}.dlg .pics img{aspect-ratio:1}}
+</style>
+<section class="band bestiary" id="bestiary">
+  <div class="wrap">
+    <h2>Bestiary</h2>
+    <p class="lede">Monsters live only inside gates and fit the gate's ecology. A monster's rank is its body rank. Tap one to study it.</p>
+    <div class="chips" id="chips"></div>
+    <div class="beasts" id="beasts"></div>
+    <div class="rules">
+      <p>Every gate holds mobs at its rank or one below, elites with an extra trait, and one Boss with a unique one. Rare elite gates flip it: more elites than mobs, sometimes only five mobs.</p>
+      <p>One mob is an even solo fight. An elite needs two. A pack needs a crew. Dragons and liches are never mobs, only Bosses or rare elites.</p>
+      <p>A C rank or stronger presence freezes anyone two ranks below, unless they brace themselves.</p>
+      <p>Every monster drops one core. Undead cores crumble to dust within an hour.</p>
+    </div>
+  </div>
+  <dialog id="dlg" aria-label="Monster details"><div style="position:relative" id="dlgin"></div></dialog>
+</section>
+
+<!-- ===================== CULTS & POWERS ===================== -->
+<style>
+.powers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0 48px}
+.powers div{background:var(--bg);padding:18px}
+.powers b{font:700 18px var(--cap);color:var(--silver);display:block;margin-bottom:4px}
+.powers p{margin:0;font-size:16px;color:var(--mute)}
+.tier{font:600 15px var(--mono);color:var(--ember);margin:28px 0 12px}
+.cults{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cult{border:1px solid var(--line);background:var(--panel);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.cult .pic{position:relative;overflow:hidden;background:#000;aspect-ratio:2/3}
+.cult .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s}
+.cult .pic img+img{opacity:0}
+.cult.show .pic img+img{opacity:1}
+.cult .txt{padding:18px;display:flex;flex-direction:column;gap:10px}
+.cult .txt p{margin:0;font-size:16px}
+.cult .serves{font:13px var(--mono);color:var(--mute)}
+.cult button{margin-top:auto;align-self:flex-start;min-height:44px;padding:0 14px;background:transparent;border:1px solid var(--blood);color:var(--ink);font:13px var(--mono);cursor:pointer;border-radius:2px}
+.cult button:hover{background:#2a0b12}
+@media(max-width:900px){.cults{grid-template-columns:1fr}.powers{grid-template-columns:1fr}}
+@media(max-width:480px){.cult{grid-template-columns:1fr}.cult .pic{aspect-ratio:4/3}}
+</style>
+<section class="band" id="cults">
+  <div class="wrap">
+    <h2>Powers and cults</h2>
+    <p class="lede">Law, money and guilds run the surface. Underneath, cults work toward things that should stay sealed.</p>
+    <div class="powers">
+      <div><b>The Accord and the Bureaus</b><p>Registration, licences, gate claims and prosecutors. Breaks conscript every registered C rank body or stronger.</p></div>
+      <div><b>Apex Guilds</b><p>Apex Zenith in New York, Aegis Sovereign in London, the Vanguard Syndicate in Frankfurt. Gilded contracts with exclusivity, NDAs and loot splits.</p></div>
+      <div><b>Ironhound PMC</b><p>Private soldiers who hold kill-zones beside Accord units when a gate Breaks.</p></div>
+      <div><b>The Velvet Ledger</b><p>Mirella Thorne's grey market in Brooklyn, with vetted chapters elsewhere. Absolute truce inside. Referral only.</p></div>
+      <div><b>The Rust Ring</b><p>Underground fight pits. Easy money going in, debt coming out.</p></div>
+      <div><b>Helix Biotech</b><p>A megacorp always in the feeds, always up a few percent after a bad week for everyone else.</p></div>
+    </div>
+    <p class="tier">Tier 1 · Portal cults · capped at B rank · they chisel at frames and stage Breaks</p>
+    <div class="cults" id="cults1"></div>
+    <p class="tier">Tier 2 · Outer Evil God cults · no cap · they trade blood and cores for power</p>
+    <div class="cults" id="cults2"></div>
+  </div>
+</section>
+
+<!-- ===================== FRAMES ===================== -->
+<style>
+.frames{background:var(--panel)}
+.map{position:relative;margin-top:28px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 50%,#17131b,#0d0b10);overflow:hidden}
+.map img{width:100%;height:auto;opacity:.95}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{cursor:pointer}
+.pin .halo{fill:none;stroke:var(--ember);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+.pin .dot{fill:var(--blood);stroke:#ffb3bd}
+.pin text{fill:var(--silver);font:600 15px var(--cap);paint-order:stroke;stroke:#0b0a0d;stroke-width:4px}
+.pin.on .dot{fill:#fff}
+@keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.4);opacity:0}}
+.ftabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.ftabs button{min-height:44px;padding:0 14px;background:var(--bg);border:1px solid var(--line);color:var(--mute);font:700 15px var(--cap);cursor:pointer;border-radius:2px}
+.ftabs button[aria-selected=true]{color:#fff;border-color:var(--blood);background:#2a0b12}
+.fpanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.fpanel>*{background:var(--bg)}
+.fpanel img{width:100%;height:100%;object-fit:cover;aspect-ratio:2/3;max-height:520px}
+.fpanel .txt{padding:clamp(18px,3vw,32px)}
+.fpanel .via{font:600 14px var(--mono);color:var(--ember);margin-bottom:8px}
+.frules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.frules p{margin:0;padding:14px 16px;border-left:2px solid var(--rift);background:var(--bg);font-size:16px}
+@media(max-width:820px){.fpanel{grid-template-columns:1fr 1fr}.fpanel .txt{grid-column:1/-1}.frules{grid-template-columns:1fr}.pin text{font-size:24px}}
+@media(max-width:560px){.pin text{display:none}}
+</style>
+<section class="band frames" id="frames">
+  <div class="wrap">
+    <h2>The six X frames</h2>
+    <p class="lede">One indestructible portal on each inhabited continent, each opening onto an off-world civilization. Tap a frame.</p>
+    <div class="map"><img src="land.svg" alt="World map with the six X frame locations marked" width="1000" height="394"><svg id="pins" viewBox="0 0 1000 394" role="group" aria-label="X frame locations"></svg></div>
+    <div class="ftabs" role="tablist" id="ftabs"></div>
+    <div class="fpanel" id="fpanel" role="tabpanel" aria-live="polite"></div>
+    <div class="frules">
+      <p>Rune frames block anyone above B rank, in skill or body, in both directions.</p>
+      <p>Crossing takes a permit, an escort, a trade licence or a smuggler. Trespass and theft bring lethal answers.</p>
+      <p>Earth can seal a frame, and the other side knows it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PEOPLE ===================== -->
+<style>
+.people .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.npc{border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column}
+.npc .ph{position:relative;aspect-ratio:3/4;overflow:hidden;background:#000}
+.npc img{width:100%;height:100%;object-fit:cover}
+.npc .where{position:absolute;left:8px;top:8px;font:600 12px var(--mono);background:rgba(11,10,13,.85);color:var(--ink);padding:4px 8px;border:1px solid var(--line)}
+.npc .txt{padding:14px}
+.npc b{font:700 18px var(--cap);color:var(--silver);display:block}
+.npc .role{font:13px var(--mono);color:var(--ember);margin:4px 0 8px}
+.npc p{margin:0;font-size:15px;line-height:1.5;color:var(--mute)}
+@media(max-width:1000px){.people .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.people .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.npc p{font-size:14px}}
+</style>
+<section class="band people" id="people">
+  <div class="wrap">
+    <h2>Names you will hear</h2>
+    <p class="lede">These people live in their home cities. Elsewhere you will only meet them through the news, or through someone who knows someone. Everyone else you meet, the story creates.</p>
+    <div class="grid" id="npcs"></div>
+  </div>
+</section>
+
+<!-- ===================== MARKET ===================== -->
+<style>
+.market{background:var(--panel)}
+.mk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:28px}
+.mk h3{border-bottom:1px solid var(--line);padding-bottom:8px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;margin:9px 0}
+.bar span{font:13px var(--mono);color:var(--mute)}
+.bar i{display:block;height:26px;background:linear-gradient(90deg,#4a0c18,var(--blood));position:relative;min-width:4px;border-radius:1px}
+.bar i em{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);font:600 13px var(--mono);color:var(--silver);font-style:normal;white-space:nowrap}
+.bar i.r{background:linear-gradient(90deg,#24123a,var(--rift))}.bar i.t{background:linear-gradient(90deg,#123033,var(--teal))}
+.mk .wrapbars{padding-right:5.5em}
+.mnote{margin-top:24px;color:var(--mute);font-size:16px;max-width:75ch}
+@media(max-width:900px){.mk{grid-template-columns:1fr}}
+</style>
+<section class="band market" id="market">
+  <div class="wrap">
+    <h2>What a life costs</h2>
+    <p class="lede">Accord Credits (₵), about one US dollar each. A porter earns ₵400 for a gate run. Bars are on a log scale, because the gap between ranks is that brutal.</p>
+    <div class="mk">
+      <div><h3>Cores</h3><div class="wrapbars" id="mk-core"></div></div>
+      <div><h3>Skill Stones</h3><div class="wrapbars" id="mk-stone"></div></div>
+      <div><h3>Elixirs</h3><div class="wrapbars" id="mk-elix"></div></div>
+    </div>
+    <p class="mnote">A Revival Elixir carried on the body triggers once on fatal trauma. Nothing saves you from instant destruction. Absorbing a core of your own rank can level you up; a core above your rank burns.</p>
+  </div>
+</section>
+
+<!-- ===================== ENDINGS ===================== -->
+<style>
+.seals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:28px}
+.seal{aspect-ratio:2/3;background:radial-gradient(circle at 50% 40%,#1d1922,#0d0b10);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;position:relative;color:inherit;font:inherit;padding:0;border-radius:2px;overflow:hidden}
+.seal svg{width:62%;height:auto}
+.seal .rar{position:absolute;bottom:10px;left:0;right:0;text-align:center;font:700 16px var(--cap)}
+.seal[aria-pressed=true]{border-color:var(--ember);box-shadow:0 0 0 1px var(--ember)}
+.seal .card{position:absolute;inset:0;opacity:0;transition:opacity .8s}
+.seal.open .card{opacity:1}.seal.open svg,.seal.open>.rar{visibility:hidden}
+.seal .card img{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);max-width:none;object-fit:cover;filter:blur(3px) brightness(.7) saturate(.85)}
+.seal .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(6,5,8,.92))}
+.seal .card b{position:absolute;z-index:1;left:8px;right:8px;bottom:12px;text-align:center;font:700 clamp(15px,1.6vw,19px)/1.15 var(--cap);color:var(--silver)}
+.seal .card span{position:absolute;z-index:1;top:8px;left:10px;font:700 14px var(--cap)}
+.seal.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.edet{margin-top:16px;border:1px solid var(--line);background:var(--panel);padding:clamp(16px,3vw,26px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:center;min-height:110px}
+.edet .k{font:600 14px var(--mono)}.edet h3{margin:4px 0 6px}.edet p{margin:0;font-style:italic;font-size:18px}
+.edet small{display:block;margin-top:8px;font:13px var(--mono);color:var(--mute);font-style:normal}
+@media(max-width:820px){.seals{grid-template-columns:repeat(3,minmax(0,1fr))}.edet{grid-template-columns:1fr}}
+@media(max-width:480px){.seals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="endings">
+  <div class="wrap">
+    <h2>Ten sealed endings</h2>
+    <p class="lede">Each Intro has ten endings, from walking away to the end of the world. You cannot pick one: your run earns it. Choose a seal and break it for a glimpse.</p>
+    <div class="seals" id="seals"></div>
+    <div class="edet" id="edet" aria-live="polite"><div><div class="k" style="color:var(--mute)">No seal chosen</div><p>Tap a seal to choose it.</p></div></div>
+  </div>
+</section>
+
+<!-- ===================== HOW TO PLAY ===================== -->
+<style>
+.play{background:var(--panel)}
+.play .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px}
+.steps{counter-reset:s;display:grid;gap:12px}
+.steps div{background:var(--bg);border:1px solid var(--line);padding:16px 16px 16px 58px;position:relative}
+.steps div::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:14px;font:900 26px var(--cap);color:var(--ember)}
+.steps b{display:block;font:700 17px var(--cap);color:var(--silver);margin-bottom:4px}
+.steps p{margin:0;font-size:16px}
+.foot{background:linear-gradient(180deg,#101a22,#0b1117);border:1px solid #2c4552;font:14px/1.5 var(--mono);color:#cfe3e6}
+.foot .t{padding:10px 14px;border-bottom:1px solid #2c4552;color:#7fd0d6;font-weight:600}
+.foot button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #17252d;color:inherit;font:inherit;padding:10px 14px;cursor:pointer;min-height:44px}
+.foot button:hover,.foot button[aria-pressed=true]{background:#13232c;color:#fff}
+.explain{background:var(--bg);border:1px solid var(--line);border-top:0;padding:14px;min-height:96px;font-size:16px}
+.gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.gauges div{background:var(--bg);border:1px solid var(--line);padding:12px}
+.gauges b{font:700 16px var(--cap);color:var(--silver)}.gauges p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.cmds{display:grid;gap:8px;margin-top:20px}
+.cmd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);padding:6px 6px 6px 14px}
+.cmd code{font:600 15px var(--mono);color:var(--ember)}.cmd span{font-size:15px;color:var(--mute)}
+.cmd button{min-height:40px;padding:0 12px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font:13px var(--mono);cursor:pointer;border-radius:2px}
+.law{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
+.law p{margin:0;padding:16px;border-left:2px solid var(--blood);background:var(--bg);font-size:16px}
+@media(max-width:860px){.play .grid{grid-template-columns:1fr}.law{grid-template-columns:1fr}}
+@media(max-width:420px){.gauges{grid-template-columns:1fr}.cmd{grid-template-columns:minmax(0,1fr) auto}.cmd span{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="band play" id="play">
+  <div class="wrap">
+    <h2>How to play</h2>
+    <p class="lede">Second person, no dice. Outcomes follow your rank, preparation, terrain, tactics and earlier choices, never what would be most dramatic.</p>
+    <div class="grid">
+      <div>
+        <div class="steps">
+          <div><b>Write your Avatar first</b><p>In Avatar Details (500 characters): city, age, status (Dormant, or Awakened with a skill rank and name), body, up to 3 Skill Stones, goal, personality, look, family and ties. Anything you skip gets a default.</p></div>
+          <div><b>Pick an Intro</b><p>Ordinary Day works with any status. Registration Day makes you freshly Awakened. Porter Crew makes you a Dormant porter.</p></div>
+          <div><b>Save your Hunter card</b><p>After the first reply, copy the Hunter card into your User Note so the story never forgets who you are.</p></div>
+          <div><b>Act, then read the footer</b><p>Only words in quotes are spoken aloud. Everything else is action or private thought, and nobody hears your thoughts.</p></div>
+        </div>
+        <div class="cmds" id="cmds"></div>
+      </div>
+      <div>
+        <div class="foot" id="foot"><div class="t">System footer · example, tap a line</div></div>
+        <div class="explain" id="explain" aria-live="polite">Every reply ends with this block. Tap a line to see what it means.</div>
+        <div class="gauges">
+          <div><b>Doom</b><p>How close the world is to this run's secret catastrophe.</p></div>
+          <div><b>Corruption</b><p>Taint from rites, cult cores and dark bargains.</p></div>
+          <div><b>Heat</b><p>How hard the Bureau and police are looking at you.</p></div>
+          <div><b>Fate</b><p>Marks the last great turning point your run reached.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="law">
+      <p>One rank up takes tactics, terrain or a well-timed Overload. Two ranks up, head-on, is suicide.</p>
+      <p>Your first crisis comes after a few replies. Until it ends, someone stronger will pull you out, at a cost.</p>
+      <p>After that there is no plot armour. Death is permanent, and the world moves on without you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<style>
+.end{position:relative;overflow:hidden;text-align:center;background:linear-gradient(180deg,var(--bg),#150a0f)}
+.end h2{font-size:clamp(32px,5vw,56px)}
+.end p{color:var(--mute);margin:0 auto 24px;max-width:52ch}
+.end small{display:block;margin-top:40px;font:13px var(--mono);color:#6d6770}
+</style>
+<section class="band end">
+  <div class="wrap">
+    <p class="sys">[SYSTEM: Entry granted]</p>
+    <h2>The gate is open</h2>
+    <p>Your System is waiting. Set your Avatar, pick an Intro, and find out how far a G Rank can climb.</p>
+    <a class="btn" data-play href="#play">Play Beyond the Last Gate</a>
+    <small>Beyond the Last Gate · an OOC story by Nimruka · rated 18+ for violence and dark themes</small>
+  </div>
+</section>
+</main>
+
+<script>
+{
+/* ---------- settings ---------- */
+const PLAY_URL = ''; // paste the OOC story link here
+if (PLAY_URL) document.querySelectorAll('[data-play]').forEach(a => { a.href = PLAY_URL; a.target = '_blank'; a.rel = 'noopener'; });
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt = n => '₵' + n.toLocaleString('en-US');
+
+/* ---------- ash and embers ---------- */
+function embers(canvas) {
+  const ctx = canvas.getContext('2d');
+  let w = 0, h = 0, parts = [], run = false, raf = 0;
+  const size = () => { const r = canvas.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); w = r.width; h = r.height; canvas.width = w * d; canvas.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+  const make = y => ({ x: Math.random() * w, y: y ?? Math.random() * h, r: Math.random() * 1.8 + .4, vy: -(Math.random() * .5 + .15), vx: (Math.random() - .5) * .25, red: Math.random() < .35, a: Math.random() * .6 + .2, t: Math.random() * 6 });
+  const tick = () => {
+    ctx.clearRect(0, 0, w, h);
+    for (const p of parts) {
+      p.t += .02; p.x += p.vx + Math.sin(p.t) * .2; p.y += p.vy;
+      if (p.y < -10) Object.assign(p, make(h + 10));
+      ctx.fillStyle = p.red ? `rgba(255,70,90,${p.a})` : `rgba(190,180,175,${p.a * .7})`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+    }
+    if (run) raf = requestAnimationFrame(tick);
+  };
+  const api = {
+    start() { if (run || reduce) return; size(); if (!parts.length) parts = Array.from({ length: Math.min(70, Math.round(w / 14)) }, () => make()); run = true; tick(); },
+    stop() { run = false; cancelAnimationFrame(raf); }
+  };
+  const roC = new ResizeObserver(() => { if (run) { size(); } }); roC.observe(canvas);
+  return api;
+}
+const ash1 = embers($('#ash1')), ash2 = embers($('#ash2'));
+const heroObs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && gateDone ? ash2.start() : ash2.stop()));
+
+/* ---------- runes ---------- */
+const RUNES = ['M2 0V16M2 3L9 0M2 8L9 5','M2 16V0L8 5V16','M2 0V16M2 4L8 8L2 12','M2 0V16M2 3L8 6M2 8L8 11','M2 16V0L8 4L2 8L8 16','M8 0L2 8L8 16','M1 0L9 16M9 0L1 16','M2 0V16M2 0L8 4L2 8','M2 0V16M8 0V16M2 5L8 11','M5 0V16M2 5L8 10','M5 0V16','M5 0L1 5L5 8M5 8L9 11L5 16','M5 0V16M2 0L5 3M5 13L8 16','M2 0V16M2 0L7 3M2 16L7 13','M5 0V16M5 5L1 0M5 5L9 0','M8 0L2 6L8 10L2 16','M5 0V16M5 0L1 5M5 0L9 5','M2 0V16M2 0L8 4L2 8L8 12L2 16','M2 16V0L5 5L8 0V16','M2 16V0L8 6M8 16V0L2 6','M2 0V16M2 0L8 5','M5 0L9 8L5 16L1 8Z','M1 0V16L9 0V16L1 0','M5 0L9 5L1 13M5 0L1 5L9 13'];
+function ring(id, r, n, scale, offset) {
+  const g = document.getElementById(id); let out = '';
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * 360 + offset, rad = a * Math.PI / 180, x = 200 + r * Math.sin(rad), y = 200 - r * Math.cos(rad);
+    const d = RUNES[(i * 7 + (id.length)) % RUNES.length];
+    out += `<g class="rn" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)}) scale(${scale}) translate(-5 -8)"><path class="glow" d="${d}"/><path d="${d}"/></g>`;
+  }
+  g.innerHTML = out;
+}
+ring('outer-runes', 180, 24, 1.15, 7.5);
+ring('inner-runes', 150, 32, .7, 0);
+$('#notches').innerHTML = Array.from({ length: 24 }, (_, i) => { const a = i * 15 * Math.PI / 180; return `<line x1="${200 + 165 * Math.sin(a)}" y1="${200 - 165 * Math.cos(a)}" x2="${200 + 195 * Math.sin(a)}" y2="${200 - 195 * Math.cos(a)}"/>`; }).join('');
+/* cracks */
+const cracks = Array.from({ length: 9 }, (_, i) => { let a = i / 9 * 6.283 + .3, r = 6, d = `M200 200`; while (r < 165) { r += 14 + Math.random() * 16; a += (Math.random() - .5) * .5; d += `L${(200 + r * Math.cos(a)).toFixed(1)} ${(200 + r * Math.sin(a)).toFixed(1)}`; } return d; });
+$('#cracks').innerHTML = cracks.map(d => `<path d="${d}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`).join('');
+const outer = [...document.querySelectorAll('#outer-runes .rn')], crackEls = [...document.querySelectorAll('#cracks path')], corec = $('#corec');
+
+/* ---------- sound ---------- */
+let ac = null, drone = null, soundOn = true;
+try { soundOn = localStorage.getItem('blg-sound') !== 'off'; } catch (e) {}
+const sndBtn = $('#snd');
+const setSndLabel = () => { sndBtn.textContent = soundOn ? 'Sound on' : 'Sound off'; sndBtn.setAttribute('aria-pressed', soundOn); };
+setSndLabel();
+sndBtn.addEventListener('click', () => { soundOn = !soundOn; setSndLabel(); try { localStorage.setItem('blg-sound', soundOn ? 'on' : 'off'); } catch (e) {} if (!soundOn && drone) drone.g.gain.setTargetAtTime(0, ac.currentTime, .1); });
+function audio() {
+  if (!soundOn) return;
+  try {
+    if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    if (!drone) {
+      const g = ac.createGain(); g.gain.value = 0; const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 220;
+      const o1 = ac.createOscillator(); o1.type = 'sawtooth'; o1.frequency.value = 49;
+      const o2 = ac.createOscillator(); o2.type = 'triangle'; o2.frequency.value = 73.4;
+      const o3 = ac.createOscillator(); o3.type = 'sine'; o3.frequency.value = 36.7;
+      [o1, o2, o3].forEach(o => { o.connect(f); o.start(); }); f.connect(g); g.connect(ac.destination);
+      drone = { g, f, os: [o1, o2, o3] };
+    }
+  } catch (e) { ac = null; }
+}
+function boom() {
+  if (!ac || !soundOn) return;
+  try {
+    const t = ac.currentTime, len = ac.sampleRate * 2.6, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+    const n = ac.createBufferSource(); n.buffer = buf; const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(1800, t); f.frequency.exponentialRampToValueAtTime(60, t + 2.4);
+    const g = ac.createGain(); g.gain.setValueAtTime(.5, t); g.gain.exponentialRampToValueAtTime(.001, t + 2.6);
+    n.connect(f); f.connect(g); g.connect(ac.destination); n.start(t);
+    const o = ac.createOscillator(); o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(28, t + 2); const og = ac.createGain(); og.gain.setValueAtTime(.45, t); og.gain.exponentialRampToValueAtTime(.001, t + 2.2);
+    o.connect(og); og.connect(ac.destination); o.start(t); o.stop(t + 2.3);
+    if (drone) { drone.g.gain.setTargetAtTime(0, t, .3); drone.os.forEach(x => x.stop(t + 1.5)); drone = null; }
+  } catch (e) {}
+}
+
+/* ---------- the ritual ---------- */
+const gate = $('#gate'), ringBtn = $('#ring'), gstate = $('#gstate'), ghelp = $('#ghelp');
+let gateDone = document.documentElement.classList.contains('opened');
+let holding = false, prog = 0, last = 0, lit = -1, loop = 0;
+const HOLD_MS = 2400;
+function render() {
+  const n = Math.floor(prog * outer.length);
+  if (n !== lit) { outer.forEach((el, i) => el.classList.toggle('lit', i < n)); lit = n; }
+  const c = Math.max(0, (prog - .35) / .65);
+  crackEls.forEach((el, i) => el.setAttribute('stroke-dashoffset', Math.max(0, 1 - c * 1.4 + i * .04).toFixed(3)));
+  corec.setAttribute('r', (prog ** 2 * 90).toFixed(1));
+  ghelp.textContent = prog > 0.01 ? `Breaking the seal… ${Math.round(prog * 100)}%` : 'Press and hold the gate to break the seal';
+  gstate.textContent = prog > .66 ? '[SYSTEM: Seal failing]' : prog > .01 ? '[SYSTEM: Mana surge detected]' : '[SYSTEM: Gate sealed · Rank unknown]';
+  if (drone && soundOn) { drone.g.gain.setTargetAtTime(prog * .16, ac.currentTime, .08); drone.f.frequency.setTargetAtTime(160 + prog * 900, ac.currentTime, .1); drone.os[0].frequency.setTargetAtTime(49 + prog * 20, ac.currentTime, .2); }
+}
+function step(t) {
+  const dt = last ? t - last : 16; last = t;
+  prog = holding ? Math.min(1, prog + dt / HOLD_MS) : Math.max(0, prog - dt / 900);
+  render();
+  if (prog >= 1) return openGate();
+  if (holding || prog > 0) loop = requestAnimationFrame(step); else { loop = 0; last = 0; }
+}
+function press(e) { if (gateDone) return; e.preventDefault(); holding = true; audio(); if (!loop) { last = 0; loop = requestAnimationFrame(step); } }
+function release() { holding = false; }
+ringBtn.addEventListener('pointerdown', e => { try { ringBtn.setPointerCapture(e.pointerId); } catch (x) {} press(e); });
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => ringBtn.addEventListener(ev, release));
+ringBtn.addEventListener('contextmenu', e => e.preventDefault());
+ringBtn.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) press(e); });
+ringBtn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') release(); });
+function finish() {
+  gateDone = true; gate.style.display = 'none'; ash1.stop();
+  document.documentElement.classList.add('opened');
+  try { sessionStorage.setItem('blg-open', '1'); } catch (e) {}
+  heroObs.observe($('.hero'));
+}
+function openGate() {
+  if (gateDone) return; gateDone = true; holding = false; cancelAnimationFrame(loop);
+  gstate.textContent = '[SYSTEM: Entry granted]'; boom();
+  if (reduce) { finish(); return; }
+  gate.classList.add('opening');
+  setTimeout(() => gate.classList.add('fade'), 900);
+  setTimeout(finish, 1800);
+}
+$('#skipg').addEventListener('click', e => { e.preventDefault(); finish(); history.replaceState(null, '', location.pathname + location.search); });
+if (gateDone) { gate.style.display = 'none'; heroObs.observe($('.hero')); } else { ash1.start(); }
+
+/* ---------- data ---------- */
+const R = [
+  { r: 'G', lv: '1 to 10', core: 150, brk: null, mon: 'No gates this low. Everyone starts here.', gun: 'Your body is no better than anyone else\'s.', say: 'Where every human is born, Dormant and ordinary. Most people stay here their whole lives.' },
+  { r: 'F', lv: '11 to 20', core: 500, brk: 7, mon: 'Goblins, kobolds', gun: 'Small arms work.', say: 'Trained fighters and fresh awakenings. Licensed F crews clear the warrens for rent money.' },
+  { r: 'E', lv: '21 to 30', core: 2000, brk: 14, mon: 'Ghouls, dire wolves, harpies', gun: 'Small arms still hurt.', say: 'Elite veterans and steady hunters. Where most careers peak.' },
+  { r: 'D', lv: '31 to 40', core: 10000, brk: 30, mon: 'Ogres, wraiths, basilisks', gun: 'Small arms fail.', say: 'Peak human. The body ceiling for every Dormant.' },
+  { r: 'C', lv: '41 to 50', core: 60000, brk: 60, mon: 'Trolls, wyverns, chimeras', gun: 'Heavy ordnance still works, just.', say: 'Skills gain domain and will pressure. A C presence freezes anyone two ranks below. The body ceiling for anyone with an F to D skill.' },
+  { r: 'B', lv: '51 to 60', core: 350000, brk: 120, mon: 'Wyrms, giants', gun: 'Nothing conventional hurts.', say: 'Guild officers and city defenders. The highest body or skill rank that can still pass an X frame.' },
+  { r: 'A', lv: '61 to 70', core: 2000000, brk: 365, mon: 'Dragons, liches', gun: 'Nothing conventional hurts.', say: 'About 380 A-rank skills exist on Earth. Each one is a national asset.' },
+  { r: 'S', lv: '71 to 80', core: 15000000, brk: 730, mon: 'Elder dragons, cataclysms', gun: 'Nothing conventional hurts.', say: 'Only 42 S-rank skills exist. Any S sighting is world news.' },
+  { r: 'SS', lv: '81 to 90', core: 15000000, brk: 1095, mon: 'Cataclysms', gun: 'Nothing conventional hurts.', say: 'The top of the ladder. Lv 90 is the hard cap.' }
+];
+const days = d => d >= 365 ? (d / 365) + (d === 365 ? ' year' : ' years') : d + ' days';
+$('#breaks').innerHTML = R.slice(1).map(x => `<div><b>${x.r}</b><span>${days(x.brk)}</span></div>`).join('');
+const ladder = $('#ladder');
+ladder.innerHTML = R.map((x, i) => `<button role="tab" id="rk-${x.r}" aria-selected="${i === 0}" data-i="${i}">${x.r}<small>Lv ${x.lv.split(' ')[0]}</small></button>`).join('');
+function showRank(i) {
+  const x = R[i];
+  ladder.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-selected', j === i));
+  $('#r-big').textContent = x.r; $('#r-lv').textContent = 'Lv ' + x.lv;
+  $('#r-say').textContent = x.say; $('#r-core').textContent = fmt(x.core) + (x.r === 'S' || x.r === 'SS' ? ' or more' : '');
+  $('#r-break').textContent = x.brk ? days(x.brk) + ' after the last clear' : 'No gates at G';
+  $('#r-mon').textContent = x.mon; $('#r-gun').textContent = x.gun;
+  const GC = { F: '20 to 40 mobs, 2 to 5 elites', D: '15 to 30 mobs, 3 to 8 elites', B: '10 to 30 mobs, 6 to 15 elites', S: '5 to 15 mobs, 4 to 12 elites' };
+  $('#r-count').textContent = x.r === 'G' ? 'No gates' : GC[{ F: 'F', E: 'F', D: 'D', C: 'D', B: 'B', A: 'B', S: 'S', SS: 'S' }[x.r]] + ', 1 Boss';
+}
+ladder.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showRank(+b.dataset.i); });
+ladder.addEventListener('keydown', e => { const b = e.target.closest('button'); if (!b) return; let i = +b.dataset.i; if (e.key === 'ArrowRight') i = Math.min(8, i + 1); else if (e.key === 'ArrowLeft') i = Math.max(0, i - 1); else return; showRank(i); ladder.children[i].focus(); });
+showRank(0);
+
+/* ---------- awakening scan ---------- */
+const SK = [['Ember Palm', 'your hands never feel cold'], ['Iron Hide', 'your footsteps land heavy'], ['Echo Step', 'a faint afterimage trails you'], ['Frost Bite', 'your breath fogs indoors'], ['Thread Sight', 'crowds give you headaches'], ['Static Touch', 'screens flicker when you are upset'], ['Hound\'s Nose', 'you smell everything, always'], ['Ward Glass', 'you hear a low hum in silence'], ['Pulse Read', 'you cannot sleep in a quiet room'], ['Shade Pocket', 'bright light makes you squint'], ['Stone Grip', 'you crush paper cups by accident'], ['Wind Edge', 'your hair never lies flat'], ['Ash Breath', 'you taste smoke after using it'], ['Bone Ward', 'your joints ache before rain'], ['Grave Sense', 'cemeteries feel crowded to you']];
+const CEIL = { F: 'C (Lv 50)', E: 'C (Lv 50)', D: 'C (Lv 50)', C: 'B (Lv 60)', B: 'A (Lv 70)', A: 'S (Lv 80)', S: 'SS (Lv 90)' };
+const ORDER = ['None', 'F', 'E', 'D', 'C', 'B', 'A', 'S'];
+let scans = 0, dorm = 0, best = 'None', stress = 0, busy = false;
+const rand = () => { try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; } catch (e) { return Math.random(); } };
+try { const s = JSON.parse(localStorage.getItem('blg-scan2') || '{}'); scans = s.scans | 0; dorm = s.dorm | 0; stress = Math.min(9, s.stress | 0); best = ORDER.includes(s.best) ? s.best : 'None'; } catch (e) {}
+const chance = () => Math.min(60, 15 + stress * 5);
+const tally = () => { $('#t-scan').textContent = scans; $('#t-dorm').textContent = dorm; $('#t-best').textContent = best; $('#odds').textContent = `Awakening chance ${chance()}%`; $('#stressbar').style.width = ((chance() - 15) / 45 * 100) + '%'; };
+tally();
+function roll() {
+  if (rand() * 100 >= chance()) return null;
+  const x = rand() * 100;
+  return x < 55 ? 'F' : x < 83 ? 'E' : x < 97 ? 'D' : x < 99.5 ? 'C' : x < 99.97 ? 'B' : x < 99.997 ? 'A' : 'S';
+}
+$('#scanbtn').addEventListener('click', () => {
+  if (busy) return; busy = true;
+  const rig = $('#rig'), win = $('#win'), btn = $('#scanbtn'); btn.disabled = true;
+  rig.classList.add('busy'); $('#rigimg').src = 'system_default.webp';
+  win.innerHTML = `<div class="t">BUREAU REGISTRATION RIG · SCANNING</div><div class="res dorm">Reading mana signature…</div><ul><li>Stand still. Do not hold back.</li></ul>`;
+  setTimeout(() => {
+    const r = roll(); scans++;
+    if (!r) {
+      dorm++; stress = Math.min(9, stress + 1);
+      $('#rigimg').src = 'system_danger.webp';
+      win.innerHTML = `<div class="t">[SYSTEM: Scan complete | Skill: None]</div><div class="res dorm">Status: Dormant</div><ul><li>Ceiling: D (Lv 40)</li><li>Gate claims: porter only</li><li>Cheapest Skill Stone: ${fmt(8000)}</li></ul><div class="note">Like about 85% of the world. The Divide says hello. Your stress rises.</div>`;
+    } else {
+      const s = SK[Math.floor(rand() * SK.length)]; stress = 0;
+      if (ORDER.indexOf(r) > ORDER.indexOf(best)) best = r;
+      $('#rigimg').src = ORDER.indexOf(r) >= 4 ? 'system_levelup.webp' : 'system_awakening.webp';
+      const cls = ORDER.indexOf(r) >= 5 ? 'hi' : ORDER.indexOf(r) >= 4 ? 'mid' : '';
+      const note = r === 'S' ? 'Every guild on Earth will want you by tonight. So will the cults.' : r === 'A' ? 'A national asset. Guild recruiters are already calling.' : r === 'B' || r === 'C' ? 'Rare enough to be noticed. Expect contracts, and people asking questions.' : 'Licensed work is yours, if you register within 7 days.';
+      win.innerHTML = `<div class="t">[SYSTEM: Awakening confirmed | Skill: ${r} ${esc(s[0])}]</div><div class="res ${cls}">Status: Awakened, unregistered</div><ul><li>Ceiling: ${CEIL[r]}</li><li>Side effect: ${esc(s[1])}</li><li>Registration deadline: 7 days</li></ul><div class="note">${note}</div>`;
+    }
+    try { localStorage.setItem('blg-scan2', JSON.stringify({ scans, dorm, best, stress })); } catch (e) {}
+    tally(); rig.classList.remove('busy'); btn.disabled = false; btn.textContent = 'Scan again'; busy = false;
+  }, reduce ? 200 : 2800);
+});
+
+$('#scanreset').addEventListener('click', () => { if (busy) return; scans = dorm = stress = 0; best = 'None'; try { localStorage.removeItem('blg-scan2'); } catch (e) {} tally(); });
+
+/* ---------- starts ---------- */
+const ST = [
+  { n: 'Ordinary Day', img: 'home_default', alt: 'A small apartment bedroom in the early morning', q: 'The alarm goes off at 6:40, same as every morning since the Gates opened.', who: 'Any status · your own life, your own city', d: 'Wake up as yourself, years after the Gates opened. Dormant or Awakened, with your job, school, training and family. The district gate hangs on the skyline and nobody looks at it anymore. Until something goes wrong nearby.' },
+  { n: 'Registration Day', img: 'bureau_default', alt: 'A Bureau office waiting room with registration booths', q: 'Ticket 0447. The screen says 0431.', who: 'Freshly Awakened · 4 days left on your 7-day clock', d: 'Three nights ago, something in you woke up. Now you sit in the Bureau\'s district office waiting for the registration rig to read your skill and put it on file. Hold back in the rig, and it reads lower. Everyone in the room is wondering the same thing.' },
+  { n: 'Porter Crew', img: 'porter_default', alt: 'A porter hauling heavy packs behind a hunter crew', q: 'Clause 12: the crew is not liable for injury to unlicensed personnel. You signed anyway.', who: 'Dormant porter · flat fee ₵400 · dawn', d: 'No skill, just a strong back and rent due this week. A small licensed crew hired you to carry their loot through an F Rank gate. The leader is fair and cold. One of them mocks Dormants. One watches the cores too closely.' }
+];
+const stabs = $('#starttabs'), spanel = $('#startpanel');
+stabs.innerHTML = ST.map((s, i) => `<button role="tab" id="st-${i}" aria-selected="${i === 0}" data-i="${i}">${s.n}</button>`).join('');
+function showStart(i) {
+  const s = ST[i];
+  stabs.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-selected', j === i));
+  spanel.innerHTML = `<img src="${s.img}.webp" alt="${s.alt}" width="480" height="720"><div class="txt"><div class="who">${s.who}</div><h3>${s.n}</h3><blockquote>${s.q}</blockquote><p>${s.d}</p></div>`;
+}
+stabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showStart(+b.dataset.i); });
+showStart(0);
+
+/* ---------- arcs ---------- */
+const ARCS = [
+  ['Rift Rush', 'rift_default', 'An unmapped rift on a 6 to 72 hour timer. Smarter packs, twice the elites, an adapting Boss, richer loot. Rivals race you, and entering unregistered is poaching.'],
+  ['Red Alert', 'city_danger', 'A gate Breaks. Waves pour out, Boss last. Registered C ranks are conscripted and deserters get warrants. Lose, and the district becomes a red zone for months.'],
+  ['Velvet Ledger', 'ledger_default', 'Brooklyn\'s grey market. No drawn weapons, no skills, no violence inside, whatever your rank. The truce ends at the door.'],
+  ['Beyond the Frame', 'xframe_default', 'Cross an X frame by permit, escort or smuggler. Each world has its own sky, gravity, mana and law.'],
+  ['Painted Target', 'news_default', 'Grow too fast and you get noticed. Auditors and gilded guild contracts by day. Kill-squads by night, where you are weakest.'],
+  ['Bottom Rung', 'rustring_default', 'Fight-pit debts, core loan sharks, porter contracts that lie about danger, and stronger hunters who use the weak as bait.'],
+  ['Gilded Cohort', 'training_default', 'The Accord Crucible or a guild cohort. Curated gates, ranking boards, sponsors and NDAs. Prodigies learn that raw skill loses to veterans.'],
+  ['Blood Rites', 'cult_rite', 'Cults stage Breaks, chisel at frames and sacrifice captives. Black-label kill contracts pay well, and are serious crimes.']
+];
+$('#arcgrid').innerHTML = ARCS.map(a => `<article class="arc"><img src="${a[1]}.webp" alt="" loading="lazy" width="480" height="720"><div><h3>${a[0]}</h3><p>${a[2]}</p></div></article>`).join('');
+
+/* ---------- bestiary ---------- */
+const B = [
+  { n: 'Goblins', r: 'F', eco: 'Warrens', img: ['goblin_default', 'goblin_danger'], d: 'Small, cunning goblinoids and kobolds. They set traps, swarm in the dark and wait for you to get careless.' },
+  { n: 'Ghouls', r: 'E', eco: 'Barrows and crypts', img: ['ghoul_default', 'ghoul_combat'], d: 'Lesser undead that lunge from crypt shadows. Their cores crumble within the hour, so sell fast.' },
+  { n: 'Dire wolves', r: 'E', eco: 'Wildwood', img: ['direwolf_default', 'direwolf_danger'], d: 'Pack hunters of forest gates. One is an animal. Six are a plan.' },
+  { n: 'Harpies', r: 'E', eco: 'Aeries and cliffs', img: ['harpy_default', 'harpy_combat'], d: 'Flying pests that dive from above and never fight fair.' },
+  { n: 'Ogres', r: 'D', eco: '', img: ['ogre_default', 'ogre_combat'], d: 'Brutish heavy hitters. One clean swing ends careers. This is where small arms stop working.' },
+  { n: 'Wraiths', r: 'D', eco: '', img: ['wraith_default', 'wraith_danger'], d: 'Ghosts and spectral undead. Hard to hit, harder to outrun.' },
+  { n: 'Basilisks', r: 'D', eco: 'Mire', img: ['basilisk_default', 'basilisk_danger'], d: 'Venomous swamp beasts that lurk among the stone statues of their last victims.' },
+  { n: 'Trolls', r: 'C', eco: 'Frostbound', img: ['troll_default', 'troll_combat'], d: 'Regenerating brutes. Their wounds close almost as fast as you make them.' },
+  { n: 'Wyverns', r: 'C', eco: '', img: ['wyvern_default', 'wyvern_combat'], d: 'Lesser drakes that dive at hunters from the sky.' },
+  { n: 'Chimeras', r: 'C', eco: 'Aberrant', img: ['chimera_default', 'chimera_danger'], d: 'Aberrant hybrids that should not exist, stitched together by whatever lives behind the gates.' },
+  { n: 'Wyrms', r: 'B', eco: 'Drowned', img: ['wyrm_default', 'wyrm_danger'], d: 'Great serpentine dragons that rise out of dark water.' },
+  { n: 'Giants', r: 'B', eco: '', img: ['giant_default', 'giant_boss'], d: 'Colossal humanoids. Nothing conventional hurts them.' },
+  { n: 'Dragons', r: 'A', eco: '', img: ['dragon_danger', 'dragon_boss'], d: 'Intelligent, territorial and patient. They bargain and lie, and they are never mobs: a dragon is a gate\'s Boss, ruling over drakes and lesser kin.' },
+  { n: 'Liches', r: 'A', eco: '', img: ['lich_default', 'lich_boss'], d: 'Undead sorcerer-kings who command armies of the dead, and who will happily make you an offer.' },
+  { n: 'Elder dragons', r: 'S', eco: '', img: ['dragon_default', 'dragon_humanform', 'dragon_trueform'], d: 'Dragons grown ancient beyond counting. Some hide among us in human guise: slit pupils, unnatural heat, faint scales at the throat. When one drops the disguise, it is world news.' },
+  { n: 'Cataclysms', r: 'S', eco: '', img: ['cataclysm_default', 'cataclysm_danger'], d: 'City-ending monsters of S and SS rank. Armies and Apex Guilds move when one appears.' }
+];
+const coreOf = r => R.find(x => x.r === r).core;
+const FIL = ['All', 'F', 'E', 'D', 'C', 'B', 'A', 'S'];
+let fil = 'All';
+$('#chips').innerHTML = FIL.map(f => `<button type="button" aria-pressed="${f === 'All'}" data-f="${f}">${f === 'S' ? 'S–SS' : f}</button>`).join('');
+function drawBeasts() {
+  $('#beasts').innerHTML = B.map((b, i) => (fil === 'All' || fil === b.r) ? `<button class="beast" type="button" data-i="${i}"><img src="${b.img[0]}.webp" alt="${b.n}" loading="lazy" width="480" height="720"><span class="cap"><b>${b.n}</b><span class="rk">${b.r === 'S' ? 'S–SS' : b.r} rank</span></span></button>` : '').join('');
+}
+$('#chips').addEventListener('click', e => { const c = e.target.closest('button'); if (!c) return; fil = c.dataset.f; $('#chips').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === c)); drawBeasts(); });
+drawBeasts();
+const dlg = $('#dlg');
+$('#beasts').addEventListener('click', e => {
+  const c = e.target.closest('.beast'); if (!c) return; const b = B[+c.dataset.i];
+  const pics = b.img.length === 3 ? 'three' : 'two';
+  $('#dlgin').innerHTML = `<button class="x" type="button" aria-label="Close" id="dlgx">×</button><div class="dlg"><div class="pics ${pics}">${b.img.map(s => `<img src="${s}.webp" alt="${b.n}" width="480" height="720">`).join('')}</div><div class="body"><p class="sys">[APPRAISAL: ${b.r === 'S' ? 'S–SS' : b.r} rank${b.eco ? ' · ' + b.eco : ''}]</p><h3>${b.n}</h3><p>${b.d}</p><dl class="rpanel" style="display:grid;grid-template-columns:auto 1fr;gap:8px 16px;background:none;border:0;margin:0"><dt>Core</dt><dd>${fmt(coreOf(b.r))}${b.r === 'S' ? ' or more' : ''}</dd><dt>Gate Break</dt><dd>${days(R.find(x => x.r === b.r).brk)}</dd></dl></div></div>`;
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  $('#dlgx').addEventListener('click', () => dlg.close ? dlg.close() : dlg.removeAttribute('open'));
+});
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+/* ---------- cults ---------- */
+const C1 = [
+  { n: 'Ash-Horn Covenant', img: 'ashhorn_default', s: 'malakor_default', who: 'Malakor the Cinder-Duke, sealed behind the Urals rift', d: 'Horned zealots who chisel at the frames and stage Breaks to weaken the seal on their master.' },
+  { n: 'Abyssal Whisperers', img: 'whisperers_default', s: 'lilithvex_default', who: 'Lady Lilith-Vex, a sealed being', d: 'They work in whispers, staging Breaks and offering captives to a mistress who should never wake.' }
+];
+const C2 = [
+  { n: 'The Hollow Choir', img: 'hollowchoir_default', s: 'seraphis_default', who: 'Led by Cantor Seraphis', btn: 'See their leader', d: 'Masked singers whose siphon drums force gates to Break early. They have moles in companies and the Bureau.' },
+  { n: 'The Crimson Maw', img: 'crimsonmaw_default', s: 'outergod_default', who: 'An Outer Evil God beyond the sky', d: 'They turn gates into sacrifice sites. Their rites mutate skills, and the price is never small.' }
+];
+const cultHTML = c => `<article class="cult"><div class="pic"><img src="${c.img}.webp" alt="${c.n}" loading="lazy" width="480" height="720"><img src="${c.s}.webp" alt="${c.who}" loading="lazy" width="480" height="720"></div><div class="txt"><h3>${c.n}</h3><p class="serves">Serves: ${c.who}</p><p>${c.d}</p><button type="button" aria-pressed="false">${c.btn || 'See what they serve'}</button></div></article>`;
+$('#cults1').innerHTML = C1.map(cultHTML).join(''); $('#cults2').innerHTML = C2.map(cultHTML).join('');
+document.querySelectorAll('.cult button').forEach(b => { const label = b.textContent; b.addEventListener('click', () => { const on = b.closest('.cult').classList.toggle('show'); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Look away' : label; }); });
+
+/* ---------- frames ---------- */
+const F = [
+  { n: 'Valen-Thar', via: 'Singapore Strait', lat: 1.25, lon: 103.8, land: 'valenthar_land', nat: 'valenthar_default', d: 'Horned aura-forgers in a world of heavy gravity. Their blades are forged from aura itself, and they do not forgive trespass.' },
+  { n: 'Aethelgard', via: 'Swiss Alps', lat: 46.5, lon: 8.2, land: 'aethelgard_land', nat: 'aethelgard_default', d: 'Winged mages living on sky-islands, casting rune magic older than any gate.' },
+  { n: 'Khar-Zul', via: 'Australian Outback', lat: -25.3, lon: 131, land: 'kharzul_land', nat: 'kharzul_default', d: 'Ash-wastes under skies thick with insect swarms. Nomad clans ride between caravans and survive by trade and blade.' },
+  { n: 'Vespera', via: 'Mojave Desert', lat: 35, lon: -115.7, land: 'vespera_land', nat: 'vespera_default', d: 'A clockwork world of brass cities and clockwork knights.' },
+  { n: 'Sol-Kar', via: 'The Andes', lat: -13.5, lon: -72, land: 'solkar_land', nat: 'solkar_default', d: 'Feathered draconic clans ruling from temple peaks, with feathered serpents circling at dusk.' },
+  { n: 'Nyr-Vash', via: 'Kenya', lat: -.5, lon: 37, land: 'nyrvash_land', nat: 'nyrvash_default', d: 'Endless savannas where wardens bond with spirit beasts and herds move under alien stars.' }
+];
+const px = lon => (lon + 180) * (1000 / 360), py = lat => (84 - lat) * (1000 / 360);
+let sel = 0;
+function drawPins() {
+  const w = $('#pins').clientWidth || 1000, k = Math.max(1, 1000 / w * .42);
+  $('#pins').innerHTML = F.map((f, i) => { const x = px(f.lon), y = py(f.lat), left = f.n === 'Khar-Zul'; return `<g class="pin${i === sel ? ' on' : ''}" data-i="${i}" tabindex="0" role="button" aria-label="${f.n}, via ${f.via}"><circle class="halo" cx="${x}" cy="${y}" r="${9 * k}"/><circle class="dot" cx="${x}" cy="${y}" r="${6 * k}" stroke-width="${1.5 * k}"/><text x="${left ? x - 12 * k : x + 12 * k}" y="${y + 5}" text-anchor="${left ? 'end' : 'start'}">${f.n}</text></g>`; }).join('');
+}
+const roPins = new ResizeObserver(drawPins); roPins.observe($('#pins'));
+drawPins();
+$('#ftabs').innerHTML = F.map((f, i) => `<button role="tab" type="button" aria-selected="${i === 0}" data-i="${i}">${f.n}</button>`).join('');
+function showFrame(i) {
+  const f = F[i]; sel = i;
+  document.querySelectorAll('.pin').forEach(p => p.classList.toggle('on', +p.dataset.i === i));
+  $('#ftabs').querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-selected', j === i));
+  $('#fpanel').innerHTML = `<img src="${f.land}.webp" alt="The world of ${f.n}" width="480" height="720"><img src="${f.nat}.webp" alt="A native of ${f.n}" width="480" height="720"><div class="txt"><div class="via">Frame: ${f.via}</div><h3>${f.n}</h3><p>${f.d}</p><p style="color:var(--mute);font-size:16px">Its own sky, gravity, mana and law. Trade pays well. Theft is answered with death.</p></div>`;
+}
+$('#ftabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showFrame(+b.dataset.i); });
+$('#pins').addEventListener('click', e => { const p = e.target.closest('.pin'); if (p) showFrame(+p.dataset.i); });
+$('#pins').addEventListener('keydown', e => { const p = e.target.closest('.pin'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); showFrame(+p.dataset.i); } });
+showFrame(0);
+
+/* ---------- people ---------- */
+const P = [
+  ['Julian Cross', 'julian_default', 'New York', 'Guildmaster, Apex Zenith · S skill, SS body', 'Earth\'s strongest hunter. Calm grey eyes, a long black coat, and the whole world watching him.'],
+  ['Seraphina Vale', 'seraphina_default', 'London', 'Aegis Sovereign · S skill', 'Platinum braid, white-and-silver greatcoat, hexagonal shields of light.'],
+  ['Kaine Mercer', 'kaine_default', 'Frankfurt', 'CEO, Vanguard Syndicate · S skill', 'Navy three-piece suit, black gloves, cold amber eyes. Negotiates like he fights.'],
+  ['Dante "Blaze" Mercer', 'dante_default', 'On every feed', 'Celebrity hunter · fire skill', 'Kaine\'s cousin. Flame-red undercut, sponsor patches, a grin built for cameras.'],
+  ['Victor Hale', 'victor_default', 'New York', 'Bureau prosecutor', 'Hunts unregistered skills and sudden wealth. Rimless glasses, thin mouth, no patience.'],
+  ['Liam O\'Connor', 'liam_default', 'New York', 'Accord tactical captain · B rank', 'Matte black armour, a mana rifle, a scar through one eyebrow. Runs the cordons.'],
+  ['Mirella Thorne', 'mirella_default', 'Brooklyn', 'The Velvet Ledger · C skill, B body', 'Reads items, bluffs and desperation at a glance. Sells information, never loyalty.'],
+  ['Kenji Takahashi', 'kenji_default', 'Tokyo', 'Prodigy', 'About nineteen, sharp-eyed, with a sword of blue light and a fragile body still catching up.'],
+  ['Nadia Al-Mansoor', 'nadia_default', 'Dubai', 'Prodigy', 'About twenty, black-and-gold gear, golden sand-like mana and a confident stare.'],
+  ['"Old Man" Chen Wei', 'chenwei_default', 'San Francisco', 'Chinatown noodle vendor', 'Wiry, seventies, calm half-closed eyes and a stained apron. Makes good noodles.'],
+  ['Sister Magdalene Vane', 'magdalene_default', 'Nullarbor, Australia', 'Mission nurse', 'Runs a small mission near the Void Chasm. Sun-weathered, kind, and very hard to scare.'],
+  ['You', 'city_default', 'Any real city', 'G Rank · Dormant, for now', 'Nobody important yet. Rent, family, a goal, and a System window only you can see.']
+];
+$('#npcs').innerHTML = P.map(p => `<article class="npc"><div class="ph"><img src="${p[1]}.webp" alt="${p[0]}" loading="lazy" width="480" height="720"><span class="where">${p[2]}</span></div><div class="txt"><b>${p[0]}</b><div class="role">${p[3]}</div><p>${p[4]}</p></div></article>`).join('');
+
+/* ---------- market ---------- */
+const lmin = Math.log10(100), lmax = Math.log10(20000000);
+const pct = v => ((Math.log10(v) - lmin) / (lmax - lmin) * 100).toFixed(1);
+const bars = (rows, cls) => rows.map(([l, v, plus]) => `<div class="bar"><span>${l}</span><i class="${cls}" style="width:${pct(v)}%"><em>${fmt(v)}${plus ? '+' : ''}</em></i></div>`).join('');
+$('#mk-core').innerHTML = bars([['G core', 150], ['F core', 500], ['E core', 2000], ['D core', 10000], ['C core', 60000], ['B core', 350000], ['A core', 2000000], ['S core', 15000000, 1]], '');
+$('#mk-stone').innerHTML = bars([['F stone', 8000], ['E stone', 45000], ['D stone', 250000]], 'r') + `<p style="color:var(--mute);font-size:15px;margin-top:16px">Stones run on ambient mana. Three to five combat uses in a row, then headache, nosebleed, blackout.</p>`;
+$('#mk-elix').innerHTML = bars([['Minor Healing', 1200], ['Revival', 180000], ['Awakening', 1500000], ['Re-Awakening', 12000000, 1]], 't');
+
+/* ---------- endings ---------- */
+const RAR = { N: '#8b858f', R: '#6f9be0', SR: '#a77ae6', SSR: '#e3bf6a' };
+const RNAME = { N: 'Common', R: 'Rare', SR: 'Super rare', SSR: 'Ultra rare' };
+const END = [
+  { id: 'flatline', r: 'N', n: 'Flatline', k: 'Final ending', o: 'Your System goes quiet before your story does.' },
+  { id: 'detained', r: 'N', n: 'Detained', k: 'The story may go on', o: 'Some doors only lock from the outside.' },
+  { id: 'awakened', r: 'R', n: 'Awakened', k: 'Milestone: the story goes on', o: 'Something in you finally answers.', note: 'In Registration Day, The Clock Starts takes this seal.' },
+  { id: 'claimed', r: 'R', n: 'Claimed', k: 'The story may go on', o: 'Power always asks for something back.' },
+  { id: 'legacy', r: 'R', n: 'Legacy', k: 'Final ending', o: 'Not every hunter dies in a gate.' },
+  { id: 'worldbreaks', r: 'R', n: 'World Breaks', k: 'The story may go on', o: 'The clock runs out, and nobody holds.' },
+  { id: 'lastwall', r: 'SR', n: 'Last Wall', k: 'Milestone: the story goes on', o: 'Someone has to stand where others ran.' },
+  { id: 'sealed', r: 'SR', n: 'Sealed', k: 'Milestone: the story goes on', o: 'The catastrophe nobody ever hears about.' },
+  { id: 'inheritor', r: 'SSR', n: 'Inheritor', k: 'Milestone: the story goes on', o: 'Some anomalies are not on any map.' },
+  { id: 'beyond', r: 'SSR', n: 'Beyond the System', k: 'Milestone: the story goes on', o: 'The System keeps one line it has never printed.' }
+];
+let eSel = -1, opened = [];
+try { const x = JSON.parse(localStorage.getItem('blg-unsealed') || '[]'); if (Array.isArray(x)) opened = x.filter(v => END.some(e => e.id === v)); } catch (e) {}
+const sealSVG = c => `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="${c}" stroke-width="2" opacity=".7"/><circle cx="50" cy="50" r="34" fill="none" stroke="${c}" stroke-width="1" stroke-dasharray="3 5"/><path d="M50 14 L58 42 L86 50 L58 58 L50 86 L42 58 L14 50 L42 42Z" fill="none" stroke="${c}" stroke-width="1.5"/><circle cx="50" cy="50" r="6" fill="${c}"/></svg>`;
+$('#seals').innerHTML = END.map((e, i) => `<button class="seal${opened.includes(e.id) ? ' open' : ''}" type="button" data-i="${i}" aria-pressed="false" aria-label="Sealed ending, ${RNAME[e.r]}">${sealSVG(RAR[e.r])}<span class="rar" style="color:${RAR[e.r]}">${e.r}</span><span class="card"><img src="end_${e.id}.webp" alt="" loading="lazy" width="360" height="540"><span style="color:${RAR[e.r]}">${e.r}</span><b>${e.n}</b></span></button>`).join('');
+const sealEls = [...document.querySelectorAll('#seals .seal')];
+function drawDet() {
+  sealEls.forEach((el, i) => el.setAttribute('aria-pressed', i === eSel));
+  if (eSel < 0) return;
+  const e = END[eSel], o = opened.includes(e.id);
+  sealEls[eSel].setAttribute('aria-label', (o ? e.n : 'Sealed ending') + ', ' + RNAME[e.r]);
+  $('#edet').innerHTML = o
+    ? `<div><div class="k" style="color:${RAR[e.r]}">${e.r} · ${RNAME[e.r]} · ${e.k}</div><h3>${e.n}</h3><p>${e.o}</p>${e.note ? `<small>${e.note}</small>` : ''}</div><button class="btn ghost" type="button" id="etoggle">Seal it again</button>`
+    : `<div><div class="k" style="color:${RAR[e.r]}">${e.r} · ${RNAME[e.r]}</div><h3>A sealed ending</h3><p>Something waits behind this seal.</p></div><button class="btn" type="button" id="etoggle">Unseal</button>`;
+  $('#etoggle').addEventListener('click', () => {
+    const el = sealEls[eSel], i = opened.indexOf(e.id);
+    if (i >= 0) { opened.splice(i, 1); el.classList.remove('open'); }
+    else { opened.push(e.id); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); setTimeout(() => el.classList.add('open'), reduce ? 0 : 380); }
+    try { localStorage.setItem('blg-unsealed', JSON.stringify(opened)); } catch (x) {}
+    drawDet();
+  });
+}
+$('#seals').addEventListener('click', ev => { const b = ev.target.closest('.seal'); if (!b) return; eSel = +b.dataset.i; drawDet(); $('#edet').scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); });
+
+/* ---------- how to play ---------- */
+const CM = [['/status', 'Your full hunter sheet, without moving time'], ['/news', 'Check the news feed'], ['/recap', 'Sum up the story and refresh your Hunter card'], ['/timeskip 3 days', 'Skip ahead, or to the next event'], ['/OOC', 'Ask the narrator something out of character']];
+$('#cmds').innerHTML = CM.map(c => `<div class="cmd"><code>${c[0]}</code><span>${c[1]}</span><button type="button" data-c="${c[0]}">Copy</button></div>`).join('');
+$('#cmds').addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; try { await navigator.clipboard.writeText(b.dataset.c); b.textContent = 'Copied'; } catch (x) { b.textContent = 'Select it'; } setTimeout(() => b.textContent = 'Copy', 1400); });
+const FL = [
+  ['Day 3 · 21:40 · Mission District, San Francisco', 'When and where you are. Time only moves when you act, wait, travel or sleep.'],
+  ['Lv 14 (F, Cap C) · Skill: F Echo Step · Mana: Settling → Day 4', 'Your level and body rank, your ceiling, and your skill. Mana says if you can grow: Open means ready, Settling means your body is adjusting (wins give loot, not levels), Bottleneck means you need a breakthrough fight, Capped means you hit your ceiling.'],
+  ['Stones: Ember Shard (F) · Overload: Ready · Hurt · ₵1,240', 'Your Skill Stones, your Overload (one all-in strike per full rest, only if your body outranks your skill), your condition from Healthy to Critical, and your credits.'],
+  ['Arc: Streets · Nearby: Maya 🤝35', 'The current Arc, and the people present with their trust in you, from -100 to 100.'],
+  ['📝 Rent is due Friday and the Mission gate Breaks in 2 days.', 'One line on what matters right now.']
+];
+$('#foot').insertAdjacentHTML('beforeend', FL.map((f, i) => `<button type="button" aria-pressed="false" data-i="${i}">${esc(f[0])}</button>`).join(''));
+$('#foot').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('#foot').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#explain').textContent = FL[+b.dataset.i][1]; });
+
+/* ---------- nav highlight ---------- */
+const links = [...document.querySelectorAll('#navlinks a')];
+const secObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); } }), { rootMargin: '-45% 0px -50% 0px' });
+links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) secObs.observe(s); });
+}
+</script>
+</body>
+</html>
