@@ -717,7 +717,7 @@ dialog::backdrop{background:rgba(5,4,6,.82)}
       <div>
         <div class="out" aria-live="polite">
           <div class="t"><span>AVATAR DETAILS</span><span class="n" id="avCount">0 / 500</span></div>
-          <textarea id="avText" readonly aria-label="Your Avatar Details text"></textarea>
+          <textarea id="avText" readonly maxlength="500" aria-label="Your Avatar Details text"></textarea>
           <div class="note" id="avNote">Choose anything on the left, or tap Randomise.</div>
           <div class="acts">
             <button type="button" class="btn" id="avCopy">Copy</button>
@@ -793,7 +793,9 @@ $a('avTraits').innerHTML = TRAITS.map(t => '<button type="button" aria-pressed="
 $a('avStones').innerHTML = [0, 1, 2].map(i => '<div class="stone"><select name="sr' + i + '" aria-label="Stone ' + (i + 1) + ' rank"><option value="">None</option><option>F</option><option>E</option><option>D</option></select><input type="text" name="sn' + i + '" maxlength="40" placeholder="Stone ' + (i + 1) + ' skill, e.g. Ward Glass"></div>').join('');
 
 /* ---------- read, write, describe ---------- */
-const val = n => (F.elements[n] ? String(F.elements[n].value || '').trim() : '');
+let TRIM = {};
+const val = n => (n in TRIM ? TRIM[n] : (F.elements[n] ? String(F.elements[n].value || '').trim() : ''));
+const shorten = (t, by) => { let c = t.slice(0, Math.max(0, t.length - by - 1)); const sp = c.lastIndexOf(' '); if (sp > c.length * .6) c = c.slice(0, sp); return c.replace(/[\s,;:.]+$/, '') + '…'; };
 const cityName = () => val('city') === '__other' ? val('cityOther') : val('city');
 function cityInfo(c) { for (const [, list] of CITIES) for (const [n, d] of list) if (n === c) return d; return ''; }
 function pick(n) { const v = val(n); return v === '__other' ? val(n + 'Other') : v; }
@@ -849,8 +851,22 @@ function describe(drop) {
 const DROPS = [['side'], ['side', 'style'], ['side', 'style', 'job'], ['side', 'style', 'job', 'persOther'], ['side', 'style', 'job', 'persOther', 'marks']];
 function render() {
   syncVisibility(); introAdvice(val('status'));
-  let txt = describe(), cut = [];
-  for (const dset of DROPS) { if (txt.length <= MAX) break; txt = describe(dset); cut = dset; }
+  TRIM = {};
+  let txt = describe(), cut = [], cutDrop = [], shortened = [];
+  for (const dset of DROPS) { if (txt.length <= MAX) break; txt = describe(dset); cutDrop = dset; }
+  const TRIMMABLE = ['ties', 'skill', 'goalOther', 'familyOther', 'jobOther', 'height', 'cityOther', 'name'];
+  for (let guard = 0; txt.length > MAX && guard < 30; guard++) {
+    let best = null, len = 0;
+    for (const k of TRIMMABLE) { const v = val(k); if (v.length > 12 && v.length > len) { best = k; len = v.length; } }
+    if (!best) break;
+    TRIM[best] = shorten(val(best), Math.min(txt.length - MAX, len - 10));
+    if (!shortened.includes(best)) shortened.push(best);
+    txt = describe(cutDrop);
+  }
+  txt = txt.replace(/…\./g, '…');
+  if (txt.length > MAX) txt = txt.slice(0, MAX - 1).replace(/\s+\S*$/, '') + '…';
+  cut = cutDrop;
+  TRIM = {};
   $a('avText').value = txt;
   const n = $a('avCount'); n.textContent = txt.length + ' / ' + MAX; n.classList.toggle('over', txt.length > MAX);
   const bn = $a('avBarN'); bn.textContent = txt.length + ' / ' + MAX; bn.classList.toggle('over', txt.length > MAX);
@@ -858,8 +874,7 @@ function render() {
   note.classList.toggle('warn', txt.length > MAX);
   const names = { side: 'skill side effect', style: 'clothing style', job: 'job', persOther: 'extra personality line', marks: 'marks' };
   note.textContent = !txt ? 'Choose anything on the left, or tap Randomise. Anything you leave out gets a default in the story.'
-    : txt.length > MAX ? 'Still over 500 characters. Shorten your typed text (goal, ties or skill description).'
-    : cut.length ? 'Left out to fit 500 characters: ' + cut.map(k => names[k]).join(', ') + '.'
+    : (cut.length || shortened.length) ? 'Fitted to 500 characters' + (cut.length ? '. Left out: ' + cut.map(k => names[k]).join(', ') : '') + (shortened.length ? '. Shortened: ' + shortened.map(k => ({ ties: 'ties', skill: 'skill', goalOther: 'goal', familyOther: 'family', jobOther: 'job', height: 'height', cityOther: 'city', name: 'name' })[k]).join(', ') : '') + '.'
     : 'Fits. Anything you left blank gets a default in the story.';
   try { localStorage.setItem(KEY, JSON.stringify(snapshot())); } catch (e) {}
 }
