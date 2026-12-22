@@ -129,7 +129,7 @@ nav.top .scroll a:hover,nav.top .scroll a.on{color:var(--silver);border-color:va
   <div class="row">
     <a class="mark" href="#top">B<span>·</span>L<span>·</span>G</a>
     <div class="scroll" id="navlinks">
-      <a href="#world">World</a><a href="#ranks">Ranks</a><a href="#awaken">Awaken</a><a href="#starts">Starts</a><a href="#arcs">Arcs</a><a href="#bestiary">Bestiary</a><a href="#cults">Cults</a><a href="#frames">Frames</a><a href="#people">People</a><a href="#market">Market</a><a href="#endings">Endings</a><a href="#play">How to play</a>
+      <a href="#world">World</a><a href="#ranks">Ranks</a><a href="#awaken">Awaken</a><a href="#starts">Starts</a><a href="#arcs">Arcs</a><a href="#bestiary">Bestiary</a><a href="#cults">Cults</a><a href="#frames">Frames</a><a href="#people">People</a><a href="#market">Market</a><a href="#endings">Endings</a><a href="#play">How to play</a><a href="#avatar">Avatar</a>
     </div>
   </div>
 </nav>
@@ -572,7 +572,7 @@ dialog::backdrop{background:rgba(5,4,6,.82)}
     <div class="grid">
       <div>
         <div class="steps">
-          <div><b>Write your Avatar first</b><p>In Avatar Details (500 characters): city, age, status (Dormant, or Awakened with a skill rank and name), body, up to 3 Skill Stones, goal, personality, look, family and ties. Anything you skip gets a default.</p></div>
+          <div><b>Write your Avatar first</b><p>In Avatar Details (500 characters): city, age, status (Dormant, or Awakened with a skill rank and name), body, up to 3 Skill Stones, goal, personality, look, family and ties. Anything you skip gets a default. <a href="#avatar">Build it with the Avatar builder &darr;</a></p></div>
           <div><b>Pick an Intro</b><p>Ordinary Day works with any status. Registration Day makes you freshly Awakened. Porter Crew makes you a Dormant porter.</p></div>
           <div><b>Save your Hunter card</b><p>After the first reply, copy the Hunter card into your User Note so the story never forgets who you are.</p></div>
           <div><b>Act, then read the footer</b><p>Only words in quotes are spoken aloud. Everything else is action or private thought, and nobody hears your thoughts.</p></div>
@@ -597,6 +597,315 @@ dialog::backdrop{background:rgba(5,4,6,.82)}
     </div>
   </div>
 </section>
+
+<!-- ===================== AVATAR BUILDER ===================== -->
+<style>
+.av{background:var(--bg)}
+.av [hidden]{display:none!important}
+.av .mbar{display:none}
+@media(max-width:900px){.av .mbar{display:flex;position:sticky;bottom:0;z-index:5;align-items:center;gap:8px;justify-content:space-between;margin:0 -2px;padding:8px 10px;background:rgba(11,17,23,.96);border:1px solid #2c4552;font:600 13px var(--mono);color:#7fd0d6;backdrop-filter:blur(4px)}.av .mbar .n.over{color:var(--ember)}.av .mbar button{min-height:40px;padding:0 12px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font:13px var(--mono);cursor:pointer;border-radius:2px}.av .mbar .go{background:var(--blood);border-color:var(--blood);color:#fff}}
+.av .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:28px;align-items:start}
+.av fieldset{border:1px solid var(--line);background:var(--panel);margin:0 0 14px;padding:14px 14px 4px}
+.av legend{font:700 15px var(--cap);color:var(--silver);padding:0 6px;letter-spacing:.02em}
+.av .fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.av label{display:block;margin-bottom:12px;font:13px/1.4 var(--mono);color:var(--mute)}
+.av label.full{grid-column:1/-1}
+.av label > span{display:block;margin-bottom:4px;color:var(--ink)}
+.av input[type=text],.av input[type=number],.av select{width:100%;min-height:44px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font:16px var(--serif);border-radius:2px}
+.av select{font-size:15px}
+.av input::placeholder{color:#6d6770}
+.av .hint{font:13px/1.45 var(--mono);color:var(--mute);margin:-4px 0 12px}
+.av .hint b{color:var(--gold);font-weight:600}
+.av .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.av .chips button{min-height:36px;padding:0 11px;background:var(--bg);border:1px solid var(--line);color:var(--mute);font:13px var(--mono);cursor:pointer;border-radius:999px}
+.av .chips button[aria-pressed=true]{color:#fff;border-color:var(--blood);background:var(--blood)}
+.av .row{display:flex;gap:8px;align-items:flex-end}
+.av .row label{flex:1}
+.av .mini{min-height:44px;padding:0 12px;margin-bottom:12px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font:13px var(--mono);cursor:pointer;border-radius:2px;white-space:nowrap}
+.av .stone{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px;margin-bottom:8px}
+.av .out{position:sticky;top:72px;background:linear-gradient(180deg,#101a22,#0b1117);border:1px solid #2c4552}
+.av .out .t{padding:10px 14px;border-bottom:1px solid #2c4552;font:600 14px var(--mono);color:#7fd0d6;display:flex;justify-content:space-between;gap:8px}
+.av .out .t .n.over{color:var(--ember)}
+.av #avText{display:block;width:100%;min-height:230px;padding:14px;background:transparent;border:0;color:#e6f1f2;font:15px/1.55 var(--mono);resize:vertical}
+.av .acts{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-top:1px solid #2c4552}
+.av .acts .btn{min-height:44px;padding:0 16px}
+.av .note{padding:0 14px 12px;font:13px/1.5 var(--mono);color:#9fb9bd}
+.av .note.warn{color:var(--ember)}
+.av .intro{margin-top:14px;background:var(--panel);border:1px solid var(--line);padding:14px;font-size:16px}
+.av .intro b{font:700 15px var(--cap);color:var(--silver)}
+@media(max-width:900px){.av .grid{grid-template-columns:1fr}.av .out{position:static}}
+@media(max-width:480px){.av .fl{grid-template-columns:1fr}}
+</style>
+<section class="band av" id="avatar">
+  <div class="wrap">
+    <h2>Build your Avatar</h2>
+    <p class="lede">Fill in what you care about and leave the rest blank. Randomise fills the gaps. The text on the right always fits OOC's 500-character Avatar Details box: copy it and paste it in.</p>
+    <div class="grid">
+      <form id="avForm" autocomplete="off" onsubmit="return false">
+        <fieldset><legend>Who you are</legend><div class="fl">
+          <label class="full"><span>Name <em style="font-style:normal;color:var(--mute)">(optional)</em></span><div class="row" style="margin:0"><input type="text" name="name" maxlength="40" placeholder="Blank if OOC already has it"><button type="button" class="mini" data-rnd="name" style="margin:0">Random</button></div></label>
+          <label><span>Gender</span><select name="gender"><option value="">Any</option><option>man</option><option>woman</option><option>non-binary</option></select></label>
+          <label><span>Age</span><input type="number" name="age" min="18" max="80" placeholder="18 to 80"></label>
+        </div></fieldset>
+
+        <fieldset><legend>Your city</legend>
+          <label><span>Where you live</span><select name="city" id="avCity"></select></label>
+          <label id="avCityOther" hidden><span>Type your city</span><input type="text" name="cityOther" maxlength="40" placeholder="Any real city on Earth"></label>
+          <p class="hint" id="avCityHint">Any real city works. Named people live in their home cities; elsewhere you only meet them through the news.</p>
+        </fieldset>
+
+        <fieldset><legend>Status and power</legend><div class="fl">
+          <label class="full"><span>Status</span><select name="status" id="avStatus">
+            <option value="">Random</option>
+            <option value="dormant">Dormant (no skill, like about 85% of people)</option>
+            <option value="unreg">Awakened, not yet registered</option>
+            <option value="reg">Awakened and registered</option>
+          </select></label>
+          <div class="full" id="avSkill" hidden><div class="fl">
+            <label><span>Skill rank</span><select name="skillRank">
+              <option value="">Random</option><option value="F">F · most common</option><option value="E">E · common</option><option value="D">D · uncommon</option><option value="C">C · rare</option><option value="B">B · very rare</option><option value="A">A · national asset</option><option value="S">S · world news</option>
+            </select></label>
+            <label id="avDays" hidden><span>Days left to register</span><select name="days"><option value="">Random</option><option>7</option><option>6</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+            <label class="full"><span>Skill name and what it does</span><div class="row" style="margin:0"><input type="text" name="skill" maxlength="70" placeholder="e.g. Static Touch: shocks through contact"><button type="button" class="mini" data-rnd="skill" style="margin:0">Suggest</button></div></label>
+          </div><p class="hint" id="avRankHint"></p></div>
+          <label class="full"><span>Body rank</span><select name="body">
+            <option value="">Random</option>
+            <option value="G">G · ordinary, no better than anyone</option>
+            <option value="F">F · trained fighter</option>
+            <option value="E">E · elite veteran</option>
+            <option value="D">D · peak human, the Dormant ceiling</option>
+          </select></label>
+        </div>
+          <div><span style="display:block;font:13px var(--mono);color:var(--ink);margin-bottom:6px">Skill Stones <em style="font-style:normal;color:var(--mute)">(up to 3, optional)</em></span>
+            <div id="avStones"></div>
+            <p class="hint">F stone ₵8,000 · E ₵45,000 · D ₵250,000. Stones run on ambient mana: three to five combat uses in a row, then headache, nosebleed, blackout.</p>
+          </div>
+        </fieldset>
+
+        <fieldset><legend>Life</legend><div class="fl">
+          <label><span>Job or daily life</span><select name="job" data-other="jobOther"></select></label>
+          <label><span>Money</span><select name="money"><option value="">Random</option><option>broke</option><option>getting by</option><option>comfortable</option><option>old money</option></select></label>
+          <label class="full" hidden><span>Type your job</span><input type="text" name="jobOther" maxlength="50"></label>
+          <label class="full"><span>Goal</span><select name="goal" data-other="goalOther"></select></label>
+          <label class="full" hidden><span>Type your goal</span><input type="text" name="goalOther" maxlength="80"></label>
+        </div></fieldset>
+
+        <fieldset><legend>Personality</legend>
+          <p class="hint" style="margin-top:0">Pick up to 3.</p>
+          <div class="chips" id="avTraits"></div>
+          <label><span>Anything else <em style="font-style:normal;color:var(--mute)">(optional)</em></span><input type="text" name="persOther" maxlength="80" placeholder="e.g. jokes when scared, hates owing anyone"></label>
+        </fieldset>
+
+        <fieldset><legend>Look</legend><div class="fl">
+          <label><span>Height</span><input type="text" name="height" maxlength="16" placeholder="e.g. 175 cm or 5'9&quot;"></label>
+          <label><span>Build</span><select name="build"></select></label>
+          <label><span>Skin</span><select name="skin"></select></label>
+          <label><span>Eyes</span><select name="eyes"></select></label>
+          <label><span>Hair</span><select name="hair"></select></label>
+          <label><span>Style</span><select name="style"></select></label>
+          <label class="full"><span>Marks and details <em style="font-style:normal;color:var(--mute)">(optional)</em></span><input type="text" name="marks" maxlength="70" placeholder="e.g. burn scar on left forearm, glasses"></label>
+        </div></fieldset>
+
+        <fieldset><legend>Family and ties</legend>
+          <label><span>Family</span><select name="family" data-other="familyOther"></select></label>
+          <label hidden><span>Type your family</span><input type="text" name="familyOther" maxlength="70"></label>
+          <label><span>Ties <em style="font-style:normal;color:var(--mute)">(friend, rival, debt, ex; optional)</em></span><input type="text" name="ties" maxlength="80" placeholder="e.g. owes ₵2,000 to a fight-pit bookie"></label>
+        </fieldset>
+        <div class="mbar" id="avBar"><span>AVATAR <span class="n" id="avBarN">0 / 500</span></span><span style="display:flex;gap:6px"><button type="button" id="avBarRnd">Randomise</button><button type="button" class="go" id="avBarGo">See text &darr;</button></span></div>
+      </form>
+
+      <div>
+        <div class="out" aria-live="polite">
+          <div class="t"><span>AVATAR DETAILS</span><span class="n" id="avCount">0 / 500</span></div>
+          <textarea id="avText" readonly aria-label="Your Avatar Details text"></textarea>
+          <div class="note" id="avNote">Choose anything on the left, or tap Randomise.</div>
+          <div class="acts">
+            <button type="button" class="btn" id="avCopy">Copy</button>
+            <button type="button" class="btn ghost" id="avFill">Randomise blanks</button>
+            <button type="button" class="btn ghost" id="avAll">Randomise all</button>
+            <button type="button" class="btn ghost" id="avEx">Example</button>
+            <button type="button" class="btn ghost" id="avClear">Clear</button>
+          </div>
+        </div>
+        <div class="intro" id="avIntro"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+{
+const F = document.getElementById('avForm'), $a = id => document.getElementById(id), KEY = 'blg-avatar1', MAX = 500;
+const R = a => a[Math.floor(Math.random() * a.length)];
+const CITIES = [
+  ['Cities with known faces', [
+    ['New York', 'Home of Julian Cross (Apex Zenith), prosecutor Victor Hale and Accord captain Liam O\u2019Connor.'],
+    ['Brooklyn, New York', 'Mirella Thorne runs the Velvet Ledger, Brooklyn\u2019s grey market. No skills or violence inside.'],
+    ['London', 'Seraphina Vale, the Aegis Sovereign, lives here.'],
+    ['Frankfurt', 'Kaine Mercer runs the Vanguard Syndicate from here.'],
+    ['Tokyo', 'Kenji Takahashi, a prodigy with a sword of blue light, lives here.'],
+    ['Dubai', 'Nadia Al-Mansoor, a prodigy with golden sand-like mana, lives here.'],
+    ['San Francisco', '\u201COld Man\u201D Chen Wei sells noodles in Chinatown.'],
+    ['Nullarbor, Australia', 'Sister Magdalene Vane runs a small mission near the Void Chasm.']
+  ]],
+  ['Near an X frame (off-world portal)', [
+    ['Singapore', 'The Singapore Strait frame opens onto Valen-Thar. Crossing needs a permit, escort, trade licence or smuggler, and frames block anyone above B rank.'],
+    ['Interlaken, Switzerland', 'The Swiss Alps frame opens onto Aethelgard, the winged mages\u2019 sky-islands. Frames block anyone above B rank.'],
+    ['Alice Springs, Australia', 'The Australian Outback frame opens onto Khar-Zul\u2019s ash-wastes. Frames block anyone above B rank.'],
+    ['Las Vegas', 'The Mojave Desert frame opens onto Vespera, the clockwork world. Frames block anyone above B rank.'],
+    ['Cusco, Peru', 'The Andes frame opens onto Sol-Kar\u2019s feathered draconic clans. Frames block anyone above B rank.'],
+    ['Nairobi, Kenya', 'The Kenya frame opens onto Nyr-Vash, where wardens bond with spirit beasts. Frames block anyone above B rank.']
+  ]],
+  ['Other cities', ['Los Angeles', 'Chicago', 'Toronto', 'Mexico City', 'S\u00E3o Paulo', 'Buenos Aires', 'Paris', 'Berlin', 'Madrid', 'Rome', 'Moscow', 'Istanbul', 'Cairo', 'Lagos', 'Johannesburg', 'Mumbai', 'Delhi', 'Bangkok', 'Seoul', 'Shanghai', 'Hong Kong', 'Manila', 'Jakarta', 'Sydney', 'Melbourne', 'Perth', 'Auckland'].map(c => [c, ''])]
+];
+const SK = [['Ember Palm', 'your hands never feel cold'], ['Iron Hide', 'your footsteps land heavy'], ['Echo Step', 'a faint afterimage trails you'], ['Frost Bite', 'your breath fogs indoors'], ['Thread Sight', 'crowds give you headaches'], ['Static Touch', 'screens flicker when you are upset'], ['Hound\u2019s Nose', 'you smell everything, always'], ['Ward Glass', 'you hear a low hum in silence'], ['Pulse Read', 'you cannot sleep in a quiet room'], ['Shade Pocket', 'bright light makes you squint'], ['Stone Grip', 'you crush paper cups by accident'], ['Wind Edge', 'your hair never lies flat'], ['Ash Breath', 'you taste smoke after using it'], ['Bone Ward', 'your joints ache before rain'], ['Grave Sense', 'cemeteries feel crowded to you']];
+const RANKNOTE = { F: 'F: licensed work is yours if you register within 7 days.', E: 'E: steady hunter material, where most careers peak.', D: 'D: uncommon. Small arms already fail against D monsters.', C: 'C: rare enough to be noticed. Expect contracts and questions.', B: 'B: very rare. Guilds will come knocking.', A: 'A: about 380 exist on Earth. A national asset; recruiters call tonight.', S: 'S: only 42 exist. Every guild on Earth will want you, and so will the cults.' };
+const CEIL = { F: 'C (Lv 50)', E: 'C (Lv 50)', D: 'C (Lv 50)', C: 'B (Lv 60)', B: 'A (Lv 70)', A: 'S (Lv 80)', S: 'SS (Lv 90)' };
+const L = {
+  job: ['Random', 'student', 'delivery rider', 'warehouse night shift', 'line cook', 'nurse', 'mechanic', 'office worker', 'security guard', 'ex-military', 'gym coach', 'gate porter', 'convenience store clerk', 'construction worker', 'streamer', 'unemployed', 'Other\u2026'],
+  goal: ['Random', 'keep the rent paid and the family fed', 'clear a family debt to a core loan shark', 'get registered and licensed', 'join a guild', 'find someone lost in a Break', 'get revenge on the hunter who wrecked the family', 'protect younger siblings from the next Break', 'get rich and get out', 'climb as high as a G Rank can', 'cross an X frame to another world', 'expose the cult that took someone', 'Other\u2026'],
+  build: ['Random', 'skinny', 'lean', 'athletic', 'muscular', 'stocky', 'heavyset'],
+  skin: ['Random', 'pale', 'fair', 'light tan', 'olive', 'tan', 'brown', 'dark brown', 'deep brown'],
+  eyes: ['Random', 'brown', 'dark brown', 'hazel', 'green', 'blue', 'grey', 'amber', 'black'],
+  hair: ['Random', 'black buzz cut', 'black undercut', 'short brown hair', 'messy black hair', 'long black hair', 'brown ponytail', 'blonde bob', 'dyed red hair', 'silver-dyed hair', 'black braids', 'curly dark hair', 'shaved head', 'auburn waves'],
+  style: ['Random', 'streetwear', 'workwear', 'tactical gear', 'sharp formal wear', 'athleisure', 'thrift-store layers', 'all black'],
+  family: ['Random', 'lives alone', 'lives with parents', 'single mother', 'single father', 'supports younger siblings', 'orphan, raised in foster care', 'lost family in a Break', 'has a partner', 'estranged from family', 'raised by grandparents', 'Other\u2026']
+};
+const TRAITS = ['calm', 'stubborn', 'reckless', 'cautious', 'kind', 'cold', 'sarcastic', 'loyal', 'ambitious', 'curious', 'proud', 'quiet', 'hot-headed', 'cunning', 'honest', 'protective', 'disciplined', 'charming', 'awkward', 'lazy'];
+const NAMES = {
+  en: [['Kai', 'Mason', 'Ethan', 'Leo', 'Owen', 'Jake'], ['Ava', 'Maya', 'Chloe', 'Zoe', 'Ruby', 'Nora'], ['Reyes', 'Carter', 'Hale', 'Brooks', 'Nolan', 'Walsh', 'Moreno', 'Okafor', 'Kim', 'Patel']],
+  jp: [['Ren', 'Haruto', 'Sota', 'Daiki'], ['Yui', 'Aoi', 'Hana', 'Mei'], ['Sato', 'Kuroda', 'Fujita', 'Mori', 'Hayashi']],
+  kr: [['Min-jun', 'Ji-ho', 'Hyun-woo'], ['Seo-yeon', 'Ha-eun', 'Ji-woo'], ['Kim', 'Park', 'Choi', 'Han']],
+  zh: [['Wei', 'Jun', 'Hao', 'Kai'], ['Mei', 'Lin', 'Xin', 'Yan'], ['Chen', 'Wong', 'Liu', 'Tan', 'Zhao']],
+  sa: [['Arjun', 'Rohan', 'Vikram'], ['Priya', 'Anika', 'Meera'], ['Sharma', 'Iyer', 'Khan', 'Nair']],
+  me: [['Omar', 'Yusuf', 'Karim', 'Tariq'], ['Layla', 'Noor', 'Amira', 'Yasmin'], ['Haddad', 'Nasser', 'Farouk', 'Aziz']],
+  la: [['Mateo', 'Diego', 'Lucas', 'Gabriel'], ['Sofia', 'Valentina', 'Camila', 'Lucia'], ['Castillo', 'Silva', 'Rojas', 'Mendes', 'Vargas']],
+  eu: [['Lukas', 'Felix', 'Luca', 'Hugo', 'Mikhail'], ['Elena', 'Clara', 'Lena', 'Ines', 'Anya'], ['Becker', 'Rossi', 'Dubois', 'Novak', 'Petrov', 'Weber']],
+  af: [['Tunde', 'Kwame', 'Thabo', 'Jabari'], ['Amara', 'Zola', 'Nia', 'Imani'], ['Okafor', 'Mensah', 'Ndlovu', 'Mwangi']]
+};
+const REGION = c => /Tokyo/.test(c) ? 'jp' : /Seoul/.test(c) ? 'kr' : /Shanghai|Hong Kong|Singapore/.test(c) ? 'zh' : /Mumbai|Delhi/.test(c) ? 'sa' : /Dubai|Cairo|Istanbul/.test(c) ? 'me' : /Mexico|S\u00E3o|Buenos|Cusco/.test(c) ? 'la' : /Frankfurt|Paris|Berlin|Madrid|Rome|Moscow|Interlaken/.test(c) ? 'eu' : /Lagos|Johannesburg|Nairobi/.test(c) ? 'af' : 'en';
+let traits = [];
+
+/* ---------- build the controls ---------- */
+const citySel = $a('avCity');
+citySel.innerHTML = '<option value="">Random</option>' + CITIES.map(([g, list]) => '<optgroup label="' + g + '">' + list.map(([c]) => '<option>' + c + '</option>').join('') + '</optgroup>').join('') + '<option value="__other">Other city\u2026</option>';
+for (const k of Object.keys(L)) { const s = F.elements[k]; if (s) s.innerHTML = L[k].map((v, i) => '<option value="' + (i === 0 ? '' : v === 'Other\u2026' ? '__other' : v) + '">' + v + '</option>').join(''); }
+$a('avTraits').innerHTML = TRAITS.map(t => '<button type="button" aria-pressed="false" data-t="' + t + '">' + t + '</button>').join('');
+$a('avStones').innerHTML = [0, 1, 2].map(i => '<div class="stone"><select name="sr' + i + '" aria-label="Stone ' + (i + 1) + ' rank"><option value="">None</option><option>F</option><option>E</option><option>D</option></select><input type="text" name="sn' + i + '" maxlength="40" placeholder="Stone ' + (i + 1) + ' skill, e.g. Ward Glass"></div>').join('');
+
+/* ---------- read, write, describe ---------- */
+const val = n => (F.elements[n] ? String(F.elements[n].value || '').trim() : '');
+const cityName = () => val('city') === '__other' ? val('cityOther') : val('city');
+function cityInfo(c) { for (const [, list] of CITIES) for (const [n, d] of list) if (n === c) return d; return ''; }
+function pick(n) { const v = val(n); return v === '__other' ? val(n + 'Other') : v; }
+function syncVisibility() {
+  $a('avCityOther').hidden = val('city') !== '__other';
+  for (const s of F.querySelectorAll('select[data-other]')) { const box = F.elements[s.dataset.other].closest('label'); box.hidden = s.value !== '__other'; }
+  const st = val('status');
+  $a('avSkill').hidden = !(st === 'unreg' || st === 'reg');
+  $a('avDays').hidden = st !== 'unreg';
+  const r = val('skillRank');
+  $a('avRankHint').innerHTML = r ? RANKNOTE[r] + ' Body ceiling: <b>' + CEIL[r] + '</b>.' : 'Most fresh awakenings are F (55%) or E (28%); B and above are vanishingly rare.';
+  const c = cityName(), d = cityInfo(c);
+  $a('avCityHint').textContent = d || 'Any real city works. Named people live in their home cities; elsewhere you only meet them through the news.';
+}
+function introAdvice(st) {
+  const box = $a('avIntro');
+  const tip = st === 'dormant' ? '<b>Intro:</b> Ordinary Day or Porter Crew. Porter Crew makes you a Dormant porter on an F Rank gate run for a flat \u20B5400.'
+    : st === 'unreg' ? '<b>Intro:</b> Registration Day fits a fresh awakening: you start at the Bureau with 4 days left on your 7-day clock. Ordinary Day also works.'
+    : st === 'reg' ? '<b>Intro:</b> Ordinary Day. You are already on file with the Bureau.'
+    : '<b>Intro:</b> Ordinary Day works with any status. Registration Day makes you freshly Awakened. Porter Crew makes you a Dormant porter.';
+  box.innerHTML = tip + '<p style="margin:8px 0 0;font-size:15px;color:var(--mute)">After the first reply, copy your Hunter card into your User Note.</p>';
+}
+function describe(drop) {
+  const d = new Set(drop || []), parts = [];
+  const name = val('name'), g = val('gender'), age = val('age');
+  const head = [name, age, g].filter(Boolean).join(', ');
+  if (head) parts.push(head + '.');
+  const c = cityName(); if (c) parts.push('City: ' + c + '.');
+  const st = val('status');
+  if (st === 'dormant') parts.push('Status: Dormant.');
+  else if (st) {
+    const r = val('skillRank'), sk = val('skill'), days = val('days');
+    let s = 'Status: Awakened' + (r ? ', ' + r + ' skill' : '') + (sk ? ' ' + sk : '');
+    if (!d.has('side')) { const m = SK.find(x => sk.toLowerCase().startsWith(x[0].toLowerCase())); if (m && !/[:(]/.test(sk)) s += ' (side effect: ' + m[1] + ')'; }
+    s += st === 'reg' ? ', registered.' : ', unregistered' + (days ? ' (' + days + ' day' + (days === '1' ? '' : 's') + ' left to register)' : '') + '.';
+    parts.push(s);
+  }
+  const b = val('body'); if (b) parts.push('Body: ' + b + '.');
+  const stones = [0, 1, 2].map(i => [val('sr' + i), val('sn' + i)]).filter(x => x[0]).map(x => x[0] + (x[1] ? ' ' + x[1] : '') + ' stone');
+  if (stones.length) parts.push('Skill Stones: ' + stones.join(', ') + '.');
+  const job = pick('job'), money = val('money');
+  if (!d.has('job') && (job || money)) parts.push('Life: ' + [job, money].filter(Boolean).join(', ') + '.');
+  const goal = pick('goal'); if (goal) parts.push('Goal: ' + goal + '.');
+  const po = d.has('persOther') ? '' : val('persOther');
+  if (traits.length || po) parts.push('Personality: ' + [traits.join(', '), po].filter(Boolean).join('; ') + '.');
+  const look = [val('height'), val('build'), val('skin') && val('skin') + ' skin', val('hair'), val('eyes') && val('eyes') + ' eyes', d.has('marks') ? '' : val('marks')].filter(Boolean);
+  const style = d.has('style') ? '' : val('style');
+  if (look.length || style) parts.push('Look: ' + look.join(', ') + (style ? (look.length ? '; ' : '') + style : '') + '.');
+  const fam = pick('family'); if (fam) parts.push('Family: ' + fam + '.');
+  const ties = val('ties'); if (ties) parts.push('Ties: ' + ties + '.');
+  return parts.join(' ');
+}
+const DROPS = [['side'], ['side', 'style'], ['side', 'style', 'job'], ['side', 'style', 'job', 'persOther'], ['side', 'style', 'job', 'persOther', 'marks']];
+function render() {
+  syncVisibility(); introAdvice(val('status'));
+  let txt = describe(), cut = [];
+  for (const dset of DROPS) { if (txt.length <= MAX) break; txt = describe(dset); cut = dset; }
+  $a('avText').value = txt;
+  const n = $a('avCount'); n.textContent = txt.length + ' / ' + MAX; n.classList.toggle('over', txt.length > MAX);
+  const bn = $a('avBarN'); bn.textContent = txt.length + ' / ' + MAX; bn.classList.toggle('over', txt.length > MAX);
+  const note = $a('avNote');
+  note.classList.toggle('warn', txt.length > MAX);
+  const names = { side: 'skill side effect', style: 'clothing style', job: 'job', persOther: 'extra personality line', marks: 'marks' };
+  note.textContent = !txt ? 'Choose anything on the left, or tap Randomise. Anything you leave out gets a default in the story.'
+    : txt.length > MAX ? 'Still over 500 characters. Shorten your typed text (goal, ties or skill description).'
+    : cut.length ? 'Left out to fit 500 characters: ' + cut.map(k => names[k]).join(', ') + '.'
+    : 'Fits. Anything you left blank gets a default in the story.';
+  try { localStorage.setItem(KEY, JSON.stringify(snapshot())); } catch (e) {}
+}
+function snapshot() { const o = { traits }; for (const el of F.elements) if (el.name) o[el.name] = el.value; return o; }
+function restore(o) { if (!o) return; for (const el of F.elements) if (el.name && o[el.name] !== undefined) el.value = o[el.name]; traits = Array.isArray(o.traits) ? o.traits.filter(t => TRAITS.includes(t)).slice(0, 3) : []; markTraits(); }
+function markTraits() { for (const b of $a('avTraits').querySelectorAll('button')) b.setAttribute('aria-pressed', String(traits.includes(b.dataset.t))); }
+function setIf(n, v, all) { const el = F.elements[n]; if (el && (all || !el.value)) el.value = v; }
+function randomName(c, g) { const p = NAMES[REGION(c || '')]; const first = g === 'woman' ? R(p[1]) : g === 'man' ? R(p[0]) : R(R([p[0], p[1]])); return first + ' ' + R(p[2]); }
+const opts = n => L[n].slice(1).filter(v => v !== 'Other\u2026');
+function randomise(all) {
+  const allCities = CITIES.flatMap(([, l]) => l.map(x => x[0]));
+  setIf('gender', R(['man', 'woman']), all);
+  setIf('age', String(18 + Math.floor(Math.random() ** 1.6 * 22)), all);
+  if (all || !val('city')) F.elements.city.value = R(allCities);
+  if (all || !val('status')) F.elements.status.value = R(['dormant', 'dormant', 'dormant', 'unreg', 'reg']);
+  syncVisibility();
+  if (val('status') !== 'dormant') {
+    const x = Math.random() * 100;
+    setIf('skillRank', x < 55 ? 'F' : x < 83 ? 'E' : x < 97 ? 'D' : 'C', all);
+    if (val('status') === 'unreg') setIf('days', String(1 + Math.floor(Math.random() * 7)), all);
+    if (all || !val('skill')) F.elements.skill.value = R(SK)[0];
+  }
+  setIf('body', R(['G', 'G', 'F', 'F', 'E']), all);
+  for (const n of ['job', 'goal', 'build', 'skin', 'eyes', 'hair', 'style', 'family']) setIf(n, R(opts(n)), all);
+  setIf('money', R(['broke', 'getting by', 'getting by', 'comfortable']), all);
+  if (all || !traits.length) { traits = []; while (traits.length < 3) { const t = R(TRAITS); if (!traits.includes(t)) traits.push(t); } markTraits(); }
+  if (all || !val('name')) F.elements.name.value = randomName(cityName(), val('gender'));
+  render();
+}
+const EXAMPLE = { name: 'Rhea Castillo', gender: 'woman', age: '23', city: 'Brooklyn, New York', status: 'dormant', body: 'F', job: 'delivery rider', money: 'broke', goal: 'clear a family debt to a core loan shark', persOther: 'jokes when scared', height: '168 cm', build: 'lean', skin: 'olive', eyes: 'dark brown', hair: 'black braids', style: 'streetwear', marks: 'chipped front tooth', family: 'supports younger siblings', ties: 'owes \u20B52,000 to a fight-pit bookie; rival courier Dex', traits: ['stubborn', 'sarcastic', 'loyal'] };
+
+/* ---------- wiring ---------- */
+F.addEventListener('input', render); F.addEventListener('change', render);
+$a('avTraits').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; const t = b.dataset.t; traits = traits.includes(t) ? traits.filter(x => x !== t) : traits.length < 3 ? traits.concat(t) : traits; markTraits(); render(); });
+F.addEventListener('click', e => { const b = e.target.closest('[data-rnd]'); if (!b) return; if (b.dataset.rnd === 'name') F.elements.name.value = randomName(cityName(), val('gender')); if (b.dataset.rnd === 'skill') { const s = R(SK); F.elements.skill.value = s[0]; } render(); });
+$a('avFill').onclick = () => randomise(false);
+$a('avBarRnd').onclick = () => randomise(false);
+$a('avBarGo').onclick = () => document.querySelector('#avatar .out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+$a('avAll').onclick = () => randomise(true);
+$a('avEx').onclick = () => { F.reset(); restore(EXAMPLE); render(); };
+$a('avClear').onclick = () => { F.reset(); traits = []; markTraits(); render(); };
+$a('avCopy').onclick = async () => { const t = $a('avText'); if (!t.value) return; try { await navigator.clipboard.writeText(t.value); } catch (e) { t.focus(); t.select(); try { document.execCommand('copy'); } catch (er) {} } const b = $a('avCopy'); b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1600); };
+try { restore(JSON.parse(localStorage.getItem(KEY) || 'null')); } catch (e) {}
+render();
+}
+</script>
 
 <!-- ===================== FOOTER ===================== -->
 <style>
